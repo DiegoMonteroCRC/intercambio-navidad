@@ -2,52 +2,132 @@
 
 @layer base {
   :root {
-    --pine-dark: #0F2D1E;
-    --pine-medium: #173D2B;
-    --christmas-red: #9E1B1E;
-    --christmas-red-bright: #C41E24;
+    --bg-obsidian: #070D0B;
+    --bg-pine-deep: #0B1613;
+    --glass-bg: rgba(255, 255, 255, 0.045);
+    --glass-bg-strong: rgba(13, 24, 20, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-border-gold: rgba(212, 175, 55, 0.32);
     --warm-gold: #D4AF37;
-    --warm-cream: #FBF8F3;
-    --soft-cream: #F3EDE2;
+    --champagne-gold: #F3D98B;
+    --crimson-velvet: #9E1B1E;
+    --emerald-accent: #10B981;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FBF8F3;
-    color: #1A2E22;
+    background-color: #070D0B;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 78, 53, 0.35), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(158, 27, 30, 0.22), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(212, 175, 55, 0.10), transparent 60%);
+    background-attachment: fixed;
+    color: #F4F6F5;
     overflow-x: hidden;
   }
 
   h1, h2, .font-serif-festive {
     font-family: 'Cormorant Garamond', Georgia, serif;
   }
+
+  /* Estilo elegante para selects y inputs en modo oscuro */
+  select option {
+    background-color: #0D1915;
+    color: #F4F6F5;
+  }
 }
 
+/* Utilidades Glassmorphism */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 12px 36px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.glass-panel-gold {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.11), rgba(13, 26, 21, 0.72));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(243, 217, 139, 0.22);
+}
+
+.glass-modal {
+  background: linear-gradient(155deg, rgba(16, 29, 24, 0.88), rgba(8, 15, 13, 0.94));
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Animaciones de partículas por tipo de evento */
 @keyframes snowfall {
   0% {
-    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    transform: translateY(-8vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(106vh) translateX(26px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiDrift {
+  0% {
+    transform: translateY(-8vh) translateX(0) rotate(0deg) scale(0.9);
     opacity: 0;
   }
   15% {
-    opacity: 0.7;
+    opacity: 0.85;
   }
   85% {
-    opacity: 0.7;
+    opacity: 0.75;
   }
   100% {
-    transform: translateY(105vh) translateX(25px) rotate(360deg);
+    transform: translateY(106vh) translateX(-28px) rotate(540deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes floatUpSlow {
+  0% {
+    transform: translateY(104vh) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(18px) scale(1.1);
     opacity: 0;
   }
 }
 
 @keyframes twinkle {
   0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.95);
+    opacity: 0.4;
+    transform: scale(0.92);
   }
   50% {
     opacity: 1;
-    transform: scale(1.08);
+    transform: scale(1.1);
   }
 }
 
@@ -61,6 +141,14 @@
 
 .animate-snowfall {
   animation: snowfall linear infinite;
+}
+
+.animate-confetti {
+  animation: confettiDrift linear infinite;
+}
+
+.animate-float-up {
+  animation: floatUpSlow linear infinite;
 }
 
 .animate-twinkle {

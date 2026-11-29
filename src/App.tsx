@@ -11,10 +11,10 @@ import { WelcomeAccessPage } from './pages/WelcomeAccessPage';
 import { AuthenticatedShell } from './layouts/AuthenticatedShell';
 
 const AppContent: React.FC = () => {
-  const { session } = useAuthPin();
+  const { session, activeEvent } = useAuthPin();
   return (
     <div className="min-h-screen flex flex-col relative">
-      <FestiveDecorations showSnow />
+      <FestiveDecorations showAnimations activeEvent={activeEvent} />
       <ChristmasMusicFloatingButton />
       {session ? <AuthenticatedShell /> : <WelcomeAccessPage />}
     </div>

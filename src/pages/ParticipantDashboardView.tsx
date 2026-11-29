@@ -366,58 +366,58 @@ export const ParticipantDashboardView: React.FC<
 
   return (
     <div className="space-y-6">
-      {/* 1. VISTA RESUMEN PERSONALIZADO DEL PARTICIPANTE */}
+      {/* 1. VISTA RESUMEN BENTO GRID DEL PARTICIPANTE */}
       {activeTab === 'overview' && (
-        <div className="space-y-6">
-          {/* Tarjeta de Saludo y Cuenta Regresiva */}
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-5 sm:p-7 shadow-sm space-y-5">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="w-15 h-15 rounded-2xl bg-[#0F2D1E] text-3xl flex items-center justify-center border-2 border-[#D4AF37] shadow-md shrink-0">
-                  {session.avatarEmoji}
-                </div>
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9E1B1E]">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Panel Personal · {activeEvent.name}</span>
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2D1E]">
-                    ¡Hola, {session.displayName}!
-                  </h2>
-                  <p className="text-xs sm:text-sm text-gray-600">
-                    Presupuesto recomendado del evento:{' '}
-                    <strong className="text-[#0F2D1E]">
-                      {formatCRC(activeEvent.recommended_budget_crc)}
-                    </strong>{' '}
-                    · Máximo {activeEvent.max_gifts_per_member} opciones por
-                    lista.
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5">
+          {/* Bento Tile 1 (Ancho): Saludo y Acciones Rápidas */}
+          <div className="md:col-span-6 lg:col-span-7 rounded-3xl glass-panel p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="flex items-start gap-4">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#173D2B] to-[#0B1F16] text-3xl flex items-center justify-center border border-[#D4AF37]/50 shadow-lg shrink-0">
+                {session.avatarEmoji}
               </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingGift(null);
-                    setIsGiftModalOpen(true);
-                  }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#9E1B1E] hover:bg-[#7F1215] text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Agregar Regalo</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeTab('my-wishlist')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#0F2D1E] hover:bg-[#173D2B] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                >
-                  <Gift className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Ver Mi Lista ({myGifts.length})</span>
-                </button>
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="truncate">Panel Personal · {activeEvent.name}</span>
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                  ¡Hola, {session.displayName}!
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                  Presupuesto sugerido:{' '}
+                  <strong className="text-[#F3D98B]">
+                    {formatCRC(activeEvent.recommended_budget_crc)}
+                  </strong>{' '}
+                  · Máximo {activeEvent.max_gifts_per_member} opciones por lista.
+                </p>
               </div>
             </div>
 
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingGift(null);
+                  setIsGiftModalOpen(true);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#9E1B1E] hover:bg-[#B91C1C] border border-red-400/30 text-white text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Agregar Regalo</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeTab('my-wishlist')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+              >
+                <Gift className="w-4 h-4" />
+                <span>Ver Mi Lista ({myGifts.length})</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Bento Tile 2: Cuenta Regresiva */}
+          <div className="md:col-span-6 lg:col-span-5">
             <EventCountdownBanner
               eventName={activeEvent.name}
               eventDate={activeEvent.event_date}
@@ -425,195 +425,194 @@ export const ParticipantDashboardView: React.FC<
             />
           </div>
 
-          {/* Tarjetas de Estado: Mi Lista, Mi Privacidad y Mi Amigo Secreto Asignado */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {/* Tarjeta 1: Estado de mi lista */}
-            <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2D1E]">
-                    Mi Lista de Deseos
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-[#F3EDE2] text-[#0F2D1E] text-xs font-extrabold">
-                    {myGifts.length} / {activeEvent.max_gifts_per_member}{' '}
-                    opciones
-                  </span>
-                </div>
-                <div className="text-3xl font-extrabold text-[#0F2D1E]">
-                  {myGifts.length}{' '}
-                  <span className="text-base font-semibold text-gray-600">
-                    {myGifts.length === 1
-                      ? 'regalo registrado'
-                      : 'regalos registrados'}
-                  </span>
-                </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  Estado: <strong>{wishlistStatusLabel}</strong>
-                </p>
+          {/* Bento Tile 3: Estado de mi lista */}
+          <div className="md:col-span-3 lg:col-span-4 rounded-3xl glass-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+                  Mi Lista de Deseos
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[#F3D98B] text-xs font-extrabold">
+                  {myGifts.length} / {activeEvent.max_gifts_per_member}
+                </span>
               </div>
+              <div className="text-3xl font-extrabold text-white">
+                {myGifts.length}{' '}
+                <span className="text-sm font-semibold text-slate-400">
+                  {myGifts.length === 1 ? 'regalo registrado' : 'regalos registrados'}
+                </span>
+              </div>
+              {/* Barra de progreso visual */}
+              <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-emerald-400 transition-all duration-500"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.round((myGifts.length / Math.max(1, activeEvent.max_gifts_per_member)) * 100)
+                    )}%`,
+                  }}
+                />
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Estado: <strong className="text-slate-200">{wishlistStatusLabel}</strong>
+              </p>
+            </div>
 
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => onChangeTab('my-wishlist')}
-                  className="text-xs font-bold text-[#9E1B1E] hover:underline cursor-pointer"
-                >
-                  Administrar mis deseos →
-                </button>
-                {myDeletedGifts.length > 0 && (
-                  <span className="text-[11px] text-gray-500">
-                    {myDeletedGifts.length} en papelera
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => onChangeTab('my-wishlist')}
+                className="text-xs font-bold text-[#F3D98B] hover:underline cursor-pointer"
+              >
+                Administrar mis deseos →
+              </button>
+              {myDeletedGifts.length > 0 && (
+                <span className="text-[11px] text-slate-400">
+                  {myDeletedGifts.length} en papelera
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Bento Tile 4: Interruptor de Privacidad de la Lista (Sección 7) */}
+          <div className="md:col-span-3 lg:col-span-4 rounded-3xl glass-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+                  Privacidad (RLS)
+                </span>
+                {allowAllParticipantsView ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">
+                    <Globe className="w-3 h-3" />
+                    Visible al grupo
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold">
+                    <Lock className="w-3 h-3 text-[#D4AF37]" />
+                    Privada
                   </span>
                 )}
               </div>
+
+              <label className="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-[#D4AF37]/40 cursor-pointer select-none transition-colors">
+                <input
+                  type="checkbox"
+                  checked={allowAllParticipantsView}
+                  onChange={(e) => void handleTogglePrivacy(e.target.checked)}
+                  className="mt-1 w-4 h-4 accent-[#D4AF37] rounded cursor-pointer"
+                />
+                <span className="text-xs font-bold text-white leading-snug">
+                  Permitir que todos los participantes vean mi lista de deseos
+                </span>
+              </label>
+
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                {allowAllParticipantsView
+                  ? 'ACTIVADO: Todos los participantes pueden consultar tus opciones.'
+                  : 'DESACTIVADO: Solo tú, quien te regala en el sorteo y admins la ven.'}
+              </p>
             </div>
 
-            {/* Tarjeta 2: Interruptor de Privacidad de la Lista (Sección 7) */}
-            <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2D1E]">
-                    Privacidad de Mi Lista (RLS)
-                  </span>
-                  {allowAllParticipantsView ? (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">
-                      <Globe className="w-3 h-3" />
-                      Visible al grupo
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F3EDE2] text-[#0F2D1E] text-[11px] font-bold">
-                      <Lock className="w-3 h-3" />
-                      Privada
-                    </span>
-                  )}
-                </div>
-
-                <label className="flex items-start gap-3 p-3 rounded-2xl bg-[#FBF8F3] border border-[#D4AF37]/40 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={allowAllParticipantsView}
-                    onChange={(e) => void handleTogglePrivacy(e.target.checked)}
-                    className="mt-1 w-4 h-4 accent-[#0F2D1E] rounded cursor-pointer"
-                  />
-                  <span className="text-xs font-bold text-[#0F2D1E] leading-snug">
-                    Permitir que todos los participantes vean mi lista de deseos
-                  </span>
-                </label>
-
-                <p className="text-[11px] text-gray-600 leading-relaxed">
-                  {allowAllParticipantsView
-                    ? 'ACTIVADO: Todos los participantes de este evento pueden consultar tus opciones de regalo (nadie puede modificarlas salvo tú o un administrador).'
-                    : 'DESACTIVADO: Solo tú, la persona que te salga en el sorteo y los administradores pueden ver tu lista.'}
-                </p>
-              </div>
-
-              <div className="pt-2 border-t border-gray-100 text-[11px] text-[#0F2D1E]/75 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0F2D1E]" />
-                <span>Protegido por políticas PostgreSQL RLS</span>
-              </div>
+            <div className="pt-2 border-t border-white/10 text-[11px] text-emerald-300/80 flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Protegido por políticas PostgreSQL RLS</span>
             </div>
-
-            {/* Tarjeta 3: Persona a quien debo regalar (Oculta hasta que el sorteo se haya ejecutado - Sección 10) */}
-            {myRecipientView ? (
-              <div className="rounded-3xl bg-gradient-to-br from-[#9E1B1E] via-[#861518] to-[#5E0D0F] text-white border-2 border-[#D4AF37] p-5 sm:p-6 shadow-lg flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#FEF08A]">
-                      🎁 Sorteo Realizado
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setIsRecipientCardRevealed((prev) => !prev)
-                      }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 hover:bg-black/40 text-xs font-bold text-[#FEF08A] cursor-pointer"
-                    >
-                      {isRecipientCardRevealed ? (
-                        <>
-                          <EyeOff className="w-3.5 h-3.5" />
-                          <span>Ocultar</span>
-                        </>
-                      ) : (
-                        <>
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Revelar nombre</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {isRecipientCardRevealed ? (
-                    <div className="p-3.5 rounded-2xl bg-black/25 border border-[#D4AF37]/50 flex items-center gap-3">
-                      <span className="text-3xl">
-                        {myRecipientView.recipientMember.avatar_emoji}
-                      </span>
-                      <div>
-                        <p className="text-[11px] uppercase tracking-wider text-[#FEF08A]">
-                          Te corresponde regalarle a:
-                        </p>
-                        <p className="text-xl font-extrabold text-white">
-                          {myRecipientView.recipientMember.display_name}
-                        </p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="p-3.5 rounded-2xl bg-black/20 border border-white/15 text-center py-5">
-                      <p className="text-xs font-semibold text-[#FEF08A]">
-                        Asignación confidencial lista
-                      </p>
-                      <p className="text-[11px] text-white/80 mt-0.5">
-                        Asegúrate de que nadie esté mirando tu pantalla y toca
-                        &ldquo;Revelar nombre&rdquo;.
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsRecipientCardRevealed(true);
-                    onChangeTab('my-recipient');
-                  }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C148] text-[#0F2D1E] text-xs font-extrabold transition-colors shadow-md cursor-pointer"
-                >
-                  Consultar su lista de deseos (
-                  {myRecipientView.recipientGifts.length} opciones) →
-                </button>
-              </div>
-            ) : (
-              <div className="rounded-3xl bg-[#F3EDE2] border border-[#D4AF37]/40 p-5 sm:p-6 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F2D1E]">
-                    Sorteo de Amigo Secreto
-                  </span>
-                  <h3 className="text-lg font-bold text-[#0F2D1E]">
-                    Sorteo pendiente de ejecución
-                  </h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">
-                    La sección con los datos de la persona a quien debes regalar
-                    permanecerá oculta hasta que el administrador ejecute el
-                    sorteo del evento.
-                  </p>
-                </div>
-                <div className="text-[11px] font-semibold text-[#9E1B1E]">
-                  Mientras tanto, completa tu lista de deseos para ayudar a tu
-                  futuro amigo secreto.
-                </div>
-              </div>
-            )}
           </div>
 
-          {/* Vista previa rápida de Mis Regalos */}
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
+          {/* Bento Tile 5: Persona a quien debo regalar */}
+          {myRecipientView ? (
+            <div className="md:col-span-6 lg:col-span-4 rounded-3xl bg-gradient-to-br from-[#6B1012]/90 via-[#420A0B]/95 to-[#160809]/95 backdrop-blur-xl text-white border border-[#D4AF37]/60 p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-4">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#F3D98B]">
+                    🎁 Sorteo Realizado
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsRecipientCardRevealed((prev) => !prev)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/40 hover:bg-black/60 border border-white/15 text-xs font-bold text-[#F3D98B] cursor-pointer"
+                  >
+                    {isRecipientCardRevealed ? (
+                      <>
+                        <EyeOff className="w-3.5 h-3.5" />
+                        <span>Ocultar</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Revelar nombre</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {isRecipientCardRevealed ? (
+                  <div className="p-3.5 rounded-2xl bg-black/40 border border-[#D4AF37]/50 flex items-center gap-3">
+                    <span className="text-3xl">
+                      {myRecipientView.recipientMember.avatar_emoji}
+                    </span>
+                    <div>
+                      <p className="text-[11px] uppercase tracking-wider text-[#F3D98B]">
+                        Te corresponde regalarle a:
+                      </p>
+                      <p className="text-xl font-extrabold text-white">
+                        {myRecipientView.recipientMember.display_name}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10 text-center py-5">
+                    <p className="text-xs font-semibold text-[#F3D98B]">
+                      Asignación confidencial lista
+                    </p>
+                    <p className="text-[11px] text-slate-300 mt-0.5">
+                      Cuida que nadie mire tu pantalla y toca &ldquo;Revelar nombre&rdquo;.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsRecipientCardRevealed(true);
+                  onChangeTab('my-recipient');
+                }}
+                className="w-full py-2.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-extrabold transition-colors shadow-lg cursor-pointer"
+              >
+                Ver su lista ({myRecipientView.recipientGifts.length} opciones) →
+              </button>
+            </div>
+          ) : (
+            <div className="md:col-span-6 lg:col-span-4 rounded-3xl glass-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#D4AF37]">
+                  Sorteo de Amigo Secreto
+                </span>
+                <h3 className="text-lg font-bold text-white">
+                  Sorteo pendiente de ejecución
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Tu asignación secreta permanecerá oculta hasta que el administrador
+                  ejecute el sorteo del evento.
+                </p>
+              </div>
+              <div className="text-[11px] font-semibold text-[#F3D98B] pt-2 border-t border-white/10">
+                Completa tu lista mientras inicia el sorteo.
+              </div>
+            </div>
+          )}
+
+          {/* Bento Tile 6 (Ancho completo): Vista previa de Mis Regalos */}
+          <div className="md:col-span-6 lg:col-span-12 rounded-3xl glass-panel p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-xl font-bold text-[#0F2D1E]">
+                <h3 className="text-xl font-bold text-white">
                   Mis Opciones de Regalo Registradas
                 </h3>
-                <p className="text-xs text-gray-600">
-                  Agrega detalles claros, precios aproximados en colones y
-                  tiendas donde se consiguen.
+                <p className="text-xs text-slate-400">
+                  Agrega detalles claros, precios aproximados en colones y tiendas donde se consiguen.
                 </p>
               </div>
               <button
@@ -622,23 +621,22 @@ export const ParticipantDashboardView: React.FC<
                   setEditingGift(null);
                   setIsGiftModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold hover:bg-[#173D2B] self-start sm:self-auto cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#F3D98B] text-xs font-bold self-start sm:self-auto cursor-pointer"
               >
-                <Plus className="w-4 h-4 text-[#D4AF37]" />
+                <Plus className="w-4 h-4" />
                 <span>Nuevo regalo</span>
               </button>
             </div>
 
             {sortedMyGifts.length === 0 ? (
-              <div className="p-8 rounded-2xl bg-[#FBF8F3] border border-dashed border-[#D4AF37] text-center space-y-3">
+              <div className="p-8 rounded-2xl bg-white/5 border border-dashed border-[#D4AF37]/40 text-center space-y-3">
                 <div className="text-4xl">🎁</div>
-                <h4 className="text-base font-bold text-[#0F2D1E]">
+                <h4 className="text-base font-bold text-white">
                   Todavía no has registrado opciones en tu lista de deseos
                 </h4>
-                <p className="text-xs text-gray-600 max-w-md mx-auto">
+                <p className="text-xs text-slate-400 max-w-md mx-auto">
                   Registra tus ideas de regalo dentro del presupuesto sugerido
-                  de {formatCRC(activeEvent.recommended_budget_crc)} para que la
-                  persona que te regale tenga opciones claras.
+                  de {formatCRC(activeEvent.recommended_budget_crc)}.
                 </p>
                 <button
                   type="button"
@@ -646,7 +644,7 @@ export const ParticipantDashboardView: React.FC<
                     setEditingGift(null);
                     setIsGiftModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9E1B1E] text-white text-xs font-bold shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#070D0B] text-xs font-extrabold shadow-md cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Registrar mi primer regalo</span>
@@ -676,16 +674,16 @@ export const ParticipantDashboardView: React.FC<
       {/* 2. PESTAÑA: MI LISTA DE DESEOS COMPLETA Y PAPELERA */}
       {activeTab === 'my-wishlist' && (
         <div className="space-y-5">
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-3xl glass-panel p-5 sm:p-6 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-bold text-[#0F2D1E]">
+                <h2 className="text-2xl font-bold text-white">
                   Mi Lista de Deseos ({myGifts.length} /{' '}
                   {activeEvent.max_gifts_per_member})
                 </h2>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-slate-300">
                   Presupuesto recomendado:{' '}
-                  <strong>{formatCRC(activeEvent.recommended_budget_crc)}</strong>{' '}
+                  <strong className="text-[#F3D98B]">{formatCRC(activeEvent.recommended_budget_crc)}</strong>{' '}
                   · Los artículos que superen este monto mostrarán un indicador
                   preventivo.
                 </p>
@@ -695,7 +693,7 @@ export const ParticipantDashboardView: React.FC<
                 <button
                   type="button"
                   onClick={handleShareViaWhatsApp}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F3EDE2] hover:bg-[#D4AF37]/30 text-[#0F2D1E] text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[#F3D98B] text-xs font-bold transition-colors cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Compartir por WhatsApp</span>
@@ -706,8 +704,8 @@ export const ParticipantDashboardView: React.FC<
                   onClick={() => setShowTrashSubtab((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                     showTrashSubtab
-                      ? 'bg-[#0F2D1E] text-white border-[#0F2D1E]'
-                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                      ? 'bg-[#D4AF37] text-[#070D0B] border-[#D4AF37]'
+                      : 'bg-white/5 text-slate-200 border-white/15 hover:bg-white/10'
                   }`}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -720,7 +718,7 @@ export const ParticipantDashboardView: React.FC<
                     setEditingGift(null);
                     setIsGiftModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#9E1B1E] hover:bg-[#7F1215] text-white text-xs font-bold shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#9E1B1E] hover:bg-[#B91C1C] border border-red-400/30 text-white text-xs font-bold shadow-md cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Agregar Regalo</span>
@@ -729,13 +727,13 @@ export const ParticipantDashboardView: React.FC<
             </div>
 
             {/* Barra de privacidad y ordenamiento */}
-            <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <label className="inline-flex items-center gap-2.5 text-xs font-bold text-[#0F2D1E] cursor-pointer">
+            <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label className="inline-flex items-center gap-2.5 text-xs font-bold text-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={allowAllParticipantsView}
                   onChange={(e) => void handleTogglePrivacy(e.target.checked)}
-                  className="w-4 h-4 accent-[#0F2D1E] rounded cursor-pointer"
+                  className="w-4 h-4 accent-[#D4AF37] rounded cursor-pointer"
                 />
                 <span>
                   Permitir que todos los participantes vean mi lista de deseos
@@ -743,8 +741,8 @@ export const ParticipantDashboardView: React.FC<
               </label>
 
               <div className="flex items-center gap-2">
-                <ArrowUpDown className="w-4 h-4 text-[#0F2D1E]" />
-                <label className="text-xs font-semibold text-gray-600">
+                <ArrowUpDown className="w-4 h-4 text-[#D4AF37]" />
+                <label className="text-xs font-semibold text-slate-400">
                   Ordenar por:
                 </label>
                 <select
@@ -758,7 +756,7 @@ export const ParticipantDashboardView: React.FC<
                         | 'recent'
                     )
                   }
-                  className="px-3 py-1.5 rounded-xl bg-[#FBF8F3] border border-[#D4AF37]/50 text-xs font-bold text-[#0F2D1E]"
+                  className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-[#F3D98B]"
                 >
                   <option value="priority-desc">Mayor Prioridad</option>
                   <option value="price-asc">Precio: Menor a Mayor (₡)</option>
@@ -770,27 +768,27 @@ export const ParticipantDashboardView: React.FC<
           </div>
 
           {showTrashSubtab ? (
-            <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
+            <div className="rounded-3xl glass-panel p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-[#0F2D1E]">
+                  <h3 className="text-lg font-bold text-white">
                     Papelera de Mi Lista de Deseos
                   </h3>
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-slate-400">
                     Recupera cualquier regalo que hayas eliminado por error.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowTrashSubtab(false)}
-                  className="text-xs font-bold text-[#9E1B1E] hover:underline"
+                  className="text-xs font-bold text-[#F3D98B] hover:underline cursor-pointer"
                 >
                   Volver a mis regalos activos
                 </button>
               </div>
 
               {myDeletedGifts.length === 0 ? (
-                <div className="p-8 text-center text-xs text-gray-500">
+                <div className="p-8 text-center text-xs text-slate-400">
                   Tu papelera de regalos está vacía.
                 </div>
               ) : (
@@ -809,12 +807,12 @@ export const ParticipantDashboardView: React.FC<
               )}
             </div>
           ) : sortedMyGifts.length === 0 ? (
-            <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-10 text-center space-y-3">
+            <div className="rounded-3xl glass-panel p-10 text-center space-y-3">
               <div className="text-4xl">🎄</div>
-              <h3 className="text-lg font-bold text-[#0F2D1E]">
+              <h3 className="text-lg font-bold text-white">
                 Tu lista de deseos está vacía
               </h3>
-              <p className="text-xs text-gray-600 max-w-md mx-auto">
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
                 Haz clic en &ldquo;Agregar Regalo&rdquo; para registrar tus
                 opciones con fotografía, precio en colones, prioridad y tienda.
               </p>
@@ -839,16 +837,16 @@ export const ParticipantDashboardView: React.FC<
         </div>
       )}
 
-      {/* 3. PESTAÑA: A QUIÉN DEBO REGALAR (SOLO DISPONIBLE TRAS EJECUTARSE EL SORTEO) */}
+      {/* 3. PESTAÑA: A QUIÉN DEBO REGALAR */}
       {activeTab === 'my-recipient' && (
         <div className="space-y-5">
           {!myRecipientView ? (
-            <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-10 text-center space-y-3">
+            <div className="rounded-3xl glass-panel p-10 text-center space-y-3">
               <div className="text-4xl">🔒</div>
-              <h2 className="text-xl font-bold text-[#0F2D1E]">
+              <h2 className="text-xl font-bold text-white">
                 El sorteo aún no ha sido ejecutado
               </h2>
-              <p className="text-xs text-gray-600 max-w-md mx-auto">
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
                 En cuanto el administrador realice el sorteo del evento, podrás
                 revelar aquí mismo a quién te corresponde regalar y consultar su
                 lista de deseos.
@@ -856,10 +854,10 @@ export const ParticipantDashboardView: React.FC<
             </div>
           ) : (
             <>
-              <div className="rounded-3xl bg-gradient-to-r from-[#0F2D1E] via-[#173D2B] to-[#0F2D1E] text-white border-2 border-[#D4AF37] p-6 shadow-lg">
+              <div className="rounded-3xl glass-panel-gold text-white p-6 shadow-xl">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-white/10 border-2 border-[#D4AF37] flex items-center justify-center text-3xl">
+                    <div className="w-16 h-16 rounded-2xl bg-black/40 border border-[#D4AF37] flex items-center justify-center text-3xl">
                       {myRecipientView.recipientMember.avatar_emoji}
                     </div>
                     <div>
@@ -869,11 +867,11 @@ export const ParticipantDashboardView: React.FC<
                       </span>
                       <h2 className="text-2xl sm:text-3xl font-bold text-white">
                         Te toca regalarle a:{' '}
-                        <span className="text-[#FEF08A]">
+                        <span className="text-[#F3D98B]">
                           {myRecipientView.recipientMember.display_name}
                         </span>
                       </h2>
-                      <p className="text-xs text-[#F3EDE2]/80 mt-0.5">
+                      <p className="text-xs text-slate-300 mt-0.5">
                         Sorteo ejecutado el{' '}
                         {formatCostaRicaDateTime(
                           myRecipientView.drawSession.executed_at
@@ -896,7 +894,7 @@ export const ParticipantDashboardView: React.FC<
                             | 'recent'
                         )
                       }
-                      className="px-3.5 py-2 rounded-xl bg-black/30 border border-[#D4AF37]/50 text-xs font-bold text-[#FEF08A]"
+                      className="px-3.5 py-2 rounded-xl bg-black/45 border border-[#D4AF37]/50 text-xs font-bold text-[#F3D98B]"
                     >
                       <option value="priority-desc">
                         Ordenar por Prioridad
@@ -913,13 +911,13 @@ export const ParticipantDashboardView: React.FC<
               </div>
 
               {sortedRecipientGifts.length === 0 ? (
-                <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-10 text-center space-y-2">
+                <div className="rounded-3xl glass-panel p-10 text-center space-y-2">
                   <div className="text-4xl">🕯️</div>
-                  <h3 className="text-lg font-bold text-[#0F2D1E]">
+                  <h3 className="text-lg font-bold text-white">
                     {myRecipientView.recipientMember.display_name} todavía no ha
                     agregado regalos a su lista
                   </h3>
-                  <p className="text-xs text-gray-600 max-w-md mx-auto">
+                  <p className="text-xs text-slate-400 max-w-md mx-auto">
                     Vuelve a revisar pronto; en cuanto registre sus deseos
                     aparecerán automáticamente aquí.
                   </p>
@@ -944,18 +942,18 @@ export const ParticipantDashboardView: React.FC<
         </div>
       )}
 
-      {/* 4. PESTAÑA: LISTAS DE DESEOS DE LA FAMILIA (GOBERNADO POR RLS - SECCIÓN 7) */}
+      {/* 4. PESTAÑA: LISTAS DE DESEOS DE LA FAMILIA */}
       {activeTab === 'family-lists' && (
         <div className="space-y-5">
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6">
-            <h2 className="text-2xl font-bold text-[#0F2D1E] flex items-center gap-2">
-              <Users className="w-6 h-6 text-[#9E1B1E]" />
+          <div className="rounded-3xl glass-panel p-5 sm:p-6">
+            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+              <Users className="w-6 h-6 text-[#D4AF37]" />
               <span>Listas de Deseos del Evento</span>
             </h2>
-            <p className="text-xs text-gray-600 mt-1">
+            <p className="text-xs text-slate-300 mt-1">
               Aquí puedes consultar las listas de los participantes que
               activaron{' '}
-              <strong>
+              <strong className="text-[#F3D98B]">
                 &ldquo;Permitir que todos los participantes vean mi lista de
                 deseos&rdquo;
               </strong>{' '}
@@ -968,18 +966,18 @@ export const ParticipantDashboardView: React.FC<
             {familyLists.map((entry) => (
               <div
                 key={entry.member.id}
-                className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4"
+                className="rounded-3xl glass-panel p-5 sm:p-6 space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <span className="w-11 h-11 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/40 flex items-center justify-center text-2xl">
+                    <span className="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-2xl">
                       {entry.member.avatar_emoji}
                     </span>
                     <div>
-                      <h3 className="text-lg font-bold text-[#0F2D1E]">
+                      <h3 className="text-lg font-bold text-white">
                         {entry.member.display_name}
                       </h3>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-slate-400">
                         {entry.accessReason === 'owner' && 'Tu propia lista'}
                         {entry.accessReason === 'assigned_recipient' &&
                           '🎁 Persona asignada a ti en el sorteo'}
@@ -994,27 +992,27 @@ export const ParticipantDashboardView: React.FC<
                   </div>
 
                   {entry.canView ? (
-                    <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold self-start sm:self-auto">
+                    <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-xs font-bold self-start sm:self-auto">
                       {entry.gifts.length} opciones visibles
                     </span>
                   ) : (
-                    <span className="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-bold self-start sm:self-auto flex items-center gap-1">
-                      <Lock className="w-3.5 h-3.5" />
+                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-300 text-xs font-bold self-start sm:self-auto flex items-center gap-1">
+                      <Lock className="w-3.5 h-3.5 text-[#D4AF37]" />
                       Privada (RLS)
                     </span>
                   )}
                 </div>
 
                 {!entry.canView ? (
-                  <div className="p-4 rounded-2xl bg-[#FBF8F3] border border-gray-200 text-xs text-gray-600 flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-[#9E1B1E] shrink-0" />
+                  <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center gap-2">
+                    <Lock className="w-4 h-4 text-[#D4AF37] shrink-0" />
                     <span>
                       {entry.member.display_name} mantiene su lista configurada
                       como privada únicamente para la persona que le regala.
                     </span>
                   </div>
                 ) : entry.gifts.length === 0 ? (
-                  <div className="p-4 rounded-2xl bg-[#FBF8F3] border border-dashed border-gray-300 text-xs text-gray-500">
+                  <div className="p-4 rounded-2xl bg-white/5 border border-dashed border-white/20 text-xs text-slate-400">
                     Todavía no ha registrado artículos en su lista de deseos.
                   </div>
                 ) : (
@@ -1037,18 +1035,18 @@ export const ParticipantDashboardView: React.FC<
         </div>
       )}
 
-      {/* 5. PESTAÑA: MI PERFIL Y SEGURIDAD DEL PIN (SECCIÓN 3.4) */}
+      {/* 5. PESTAÑA: MI PERFIL Y SEGURIDAD DEL PIN */}
       {activeTab === 'my-security' && (
-        <div className="max-w-xl mx-auto rounded-3xl bg-white border border-[#D4AF37]/45 p-6 sm:p-7 shadow-xs space-y-5">
+        <div className="max-w-xl mx-auto rounded-3xl glass-panel p-6 sm:p-7 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-2xl bg-[#0F2D1E] text-[#D4AF37]">
+            <div className="p-3 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F3D98B]">
               <KeyRound className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-[#0F2D1E]">
+              <h2 className="text-xl font-bold text-white">
                 Seguridad de Mi Perfil y Cambio de PIN
               </h2>
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-slate-400">
                 Tu PIN de 6 dígitos se almacena cifrado mediante hash
                 criptográfico con salt.
               </p>
@@ -1057,7 +1055,7 @@ export const ParticipantDashboardView: React.FC<
 
           <form onSubmit={handleChangeOwnPin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-slate-300 mb-1">
                 PIN actual (6 dígitos) *
               </label>
               <input
@@ -1071,13 +1069,13 @@ export const ParticipantDashboardView: React.FC<
                   setCurrentPinInput(e.target.value.replace(/\D/g, ''))
                 }
                 placeholder="••••••"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-base tracking-widest font-bold"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-base tracking-widest font-bold text-white"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                <label className="block text-xs font-bold uppercase text-slate-300 mb-1">
                   Nuevo PIN (6 dígitos) *
                 </label>
                 <input
@@ -1091,12 +1089,12 @@ export const ParticipantDashboardView: React.FC<
                     setNewPinInput(e.target.value.replace(/\D/g, ''))
                   }
                   placeholder="••••••"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-base tracking-widest font-bold"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-base tracking-widest font-bold text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                <label className="block text-xs font-bold uppercase text-slate-300 mb-1">
                   Confirmar nuevo PIN *
                 </label>
                 <input
@@ -1110,7 +1108,7 @@ export const ParticipantDashboardView: React.FC<
                     setConfirmNewPinInput(e.target.value.replace(/\D/g, ''))
                   }
                   placeholder="••••••"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-base tracking-widest font-bold"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-base tracking-widest font-bold text-white"
                 />
               </div>
             </div>
@@ -1118,7 +1116,7 @@ export const ParticipantDashboardView: React.FC<
             <button
               type="submit"
               disabled={isChangingPin}
-              className="px-6 py-2.5 rounded-xl bg-[#0F2D1E] hover:bg-[#173D2B] text-white text-xs font-bold shadow-md disabled:opacity-50 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-extrabold shadow-lg disabled:opacity-50 cursor-pointer"
             >
               {isChangingPin ? 'Actualizando PIN...' : 'Actualizar mi PIN'}
             </button>

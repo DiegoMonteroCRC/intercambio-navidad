@@ -181,7 +181,7 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
 
   return (
     <div className="w-full max-w-sm mx-auto px-1">
-      <div className="rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#0F2D1E] via-[#133826] to-[#0B2216] text-[#FBF8F3] p-4 sm:p-7 border-2 border-[#D4AF37]/45 shadow-2xl relative overflow-hidden">
+      <div className="rounded-3xl sm:rounded-[2.25rem] glass-modal text-[#F4F6F5] p-4 sm:p-7 border-2 border-[#D4AF37]/40 shadow-2xl relative overflow-hidden">
         {/* Barra superior estilo smartphone */}
         <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-5">
           <button

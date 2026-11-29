@@ -24,15 +24,15 @@ const PRIORITY_BADGES: Record<
 > = {
   high: {
     label: 'Prioridad Alta ★',
-    classes: 'bg-[#9E1B1E] text-white border-[#9E1B1E]',
+    classes: 'bg-[#9E1B1E]/90 text-white border-red-400/40 backdrop-blur-md',
   },
   medium: {
     label: 'Prioridad Media',
-    classes: 'bg-[#D4AF37]/25 text-[#5E4300] border-[#D4AF37]/60',
+    classes: 'bg-black/60 text-[#F3D98B] border-[#D4AF37]/50 backdrop-blur-md',
   },
   low: {
     label: 'Prioridad Baja',
-    classes: 'bg-[#0F2D1E]/10 text-[#0F2D1E] border-[#0F2D1E]/25',
+    classes: 'bg-black/55 text-slate-200 border-white/25 backdrop-blur-md',
   },
 };
 
@@ -63,18 +63,18 @@ export const GiftCard: React.FC<GiftCardProps> = ({
   const badge = PRIORITY_BADGES[gift.priority];
 
   return (
-    <article className="group rounded-2xl bg-white border border-[#D4AF37]/35 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+    <article className="group rounded-3xl glass-panel hover:border-[#D4AF37]/45 transition-all overflow-hidden flex flex-col">
       {/* Fotografía de referencia o ilustración elegante */}
-      <div className="relative h-48 w-full bg-gradient-to-br from-[#F3EDE2] to-[#E7DEC8] overflow-hidden">
+      <div className="relative h-48 w-full bg-gradient-to-br from-[#0F1F1A] to-[#08110E] overflow-hidden">
         {gift.image_url ? (
           <img
             src={gift.image_url}
             alt={gift.name}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center text-[#0F2D1E]/50 p-4 text-center">
+          <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 p-4 text-center">
             <span className="text-4xl mb-1" aria-hidden="true">
               🎁
             </span>
@@ -86,7 +86,7 @@ export const GiftCard: React.FC<GiftCardProps> = ({
 
         {/* Etiqueta de prioridad */}
         <span
-          className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold border shadow-xs ${badge.classes}`}
+          className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold border shadow-sm ${badge.classes}`}
         >
           {badge.label}
         </span>
@@ -97,7 +97,7 @@ export const GiftCard: React.FC<GiftCardProps> = ({
             title={`Supera el presupuesto recomendado de ${formatCRC(
               recommendedBudgetCrc
             )}`}
-            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#4A3208]/95 text-[#FEF08A] border border-[#D4AF37] text-[11px] font-bold shadow-sm"
+            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-[#F3D98B] border border-[#D4AF37]/60 text-[11px] font-bold shadow-sm"
           >
             <AlertCircle className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Supera presupuesto</span>
@@ -109,53 +109,55 @@ export const GiftCard: React.FC<GiftCardProps> = ({
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
         <div className="space-y-2">
           {ownerDisplayName && (
-            <p className="text-xs font-bold text-[#9E1B1E] uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-[#F3D98B] uppercase tracking-wider">
               Lista de {ownerDisplayName}
             </p>
           )}
 
           <div className="flex items-start justify-between gap-2">
-            <h4 className="font-bold text-[#0F2D1E] text-base leading-snug">
+            <h4 className="font-bold text-white text-base leading-snug">
               {gift.name}
             </h4>
           </div>
 
           {/* Precio en Colones Costarricenses (CRC) */}
           <div className="flex items-baseline gap-2">
-            <span className="text-xl font-extrabold text-[#0F2D1E]">
+            <span className="text-xl font-extrabold text-[#F3D98B]">
               {formatCRC(gift.approximate_price_crc)}
             </span>
-            <span className="text-xs text-gray-500 font-medium">aprox.</span>
+            <span className="text-xs text-slate-400 font-medium">aprox.</span>
           </div>
 
           {gift.store_name && (
-            <p className="text-xs text-[#2E4738] flex items-center gap-1.5 font-medium">
-              <Store className="w-3.5 h-3.5 text-[#9E1B1E] shrink-0" />
-              <span>Se consigue en: <strong>{gift.store_name}</strong></span>
+            <p className="text-xs text-slate-300 flex items-center gap-1.5 font-medium">
+              <Store className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+              <span>
+                Se consigue en: <strong className="text-white">{gift.store_name}</strong>
+              </span>
             </p>
           )}
 
           {gift.description && (
-            <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
+            <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">
               {gift.description}
             </p>
           )}
         </div>
 
         {/* Enlace externo y botones de acción */}
-        <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2 flex-wrap">
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
           {gift.product_url ? (
             <a
               href={gift.product_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#0F2D1E] hover:text-[#9E1B1E] transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#F3D98B] hover:text-white transition-colors"
             >
               <span>Ver enlace de referencia</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           ) : (
-            <span className="text-[11px] text-gray-400 flex items-center gap-1">
+            <span className="text-[11px] text-slate-500 flex items-center gap-1">
               <Tag className="w-3 h-3" />
               Tienda física / Sin URL
             </span>
@@ -167,7 +169,7 @@ export const GiftCard: React.FC<GiftCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onRestore?.(gift)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold hover:bg-[#173D2B] transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Recuperar</span>
@@ -177,7 +179,7 @@ export const GiftCard: React.FC<GiftCardProps> = ({
                   <button
                     type="button"
                     onClick={() => onEdit?.(gift)}
-                    className="p-2 rounded-xl bg-[#F3EDE2] hover:bg-[#D4AF37]/30 text-[#0F2D1E] transition-colors"
+                    className="p-2 rounded-xl bg-white/10 hover:bg-[#D4AF37]/25 text-[#F3D98B] border border-white/10 transition-colors cursor-pointer"
                     aria-label={`Editar ${gift.name}`}
                     title="Editar regalo"
                   >
@@ -186,7 +188,7 @@ export const GiftCard: React.FC<GiftCardProps> = ({
                   <button
                     type="button"
                     onClick={() => onDelete?.(gift)}
-                    className="p-2 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#9E1B1E] transition-colors"
+                    className="p-2 rounded-xl bg-[#9E1B1E]/25 hover:bg-[#9E1B1E]/50 text-red-300 border border-red-400/20 transition-colors cursor-pointer"
                     aria-label={`Mover ${gift.name} a la papelera`}
                     title="Mover a la papelera"
                   >
@@ -347,22 +349,22 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
     >
-      <div className="w-full max-w-xl rounded-3xl bg-[#FBF8F3] border border-[#D4AF37]/45 shadow-2xl overflow-hidden my-8">
-        <div className="bg-[#0F2D1E] text-[#FBF8F3] px-6 py-4 flex items-center justify-between">
+      <div className="w-full max-w-xl rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-8">
+        <div className="bg-white/5 px-6 py-4 border-b border-white/10 flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-bold">
+            <h3 className="text-xl font-bold text-white">
               {initialGift ? 'Editar opción de regalo' : 'Agregar nuevo deseo a mi lista'}
             </h3>
-            <p className="text-xs text-[#D4AF37]">
+            <p className="text-xs text-[#F3D98B]">
               Presupuesto recomendado del evento: {formatCRC(recommendedBudgetCrc)}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-sm font-semibold text-white/80 hover:text-white px-2.5 py-1 rounded-lg"
+            className="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
           >
             Cerrar
           </button>
@@ -370,13 +372,13 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {formError && (
-            <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#9E1B1E]/30 text-xs font-semibold text-[#9E1B1E]">
+            <div className="p-3.5 rounded-xl bg-[#9E1B1E]/25 border border-red-400/40 text-xs font-semibold text-red-200">
               {formError}
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E] mb-1">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Nombre del producto *
             </label>
             <input
@@ -385,13 +387,13 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ej: Prensa francesa térmica, Libro, Perfume, Audífonos..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                 Precio aproximado en Colones (₡) *
               </label>
               <input
@@ -401,10 +403,10 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
                 value={priceStr}
                 onChange={(e) => setPriceStr(e.target.value.replace(/[^\d]/g, ''))}
                 placeholder="Ej: 18500 o cualquier monto"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
               />
               {isOverBudget && (
-                <p className="text-[11px] font-semibold text-[#B45309] mt-1 flex items-center gap-1">
+                <p className="text-[11px] font-semibold text-[#F3D98B] mt-1 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     Supera el presupuesto sugerido de {formatCRC(recommendedBudgetCrc)}.
@@ -414,13 +416,13 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                 Nivel de prioridad *
               </label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as GiftPriority)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               >
                 <option value="high">Alta (¡Me encantaría recibirlo!)</option>
                 <option value="medium">Media (Muy buena opción)</option>
@@ -431,7 +433,7 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                 Tienda donde se consigue (Opcional)
               </label>
               <input
@@ -439,12 +441,12 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
                 placeholder="Ej: Cemaco, Simán, Unimart, Universal..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                 URL del producto (Opcional)
               </label>
               <input
@@ -452,24 +454,24 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
                 value={productUrl}
                 onChange={(e) => setProductUrl(e.target.value)}
                 placeholder="https://www.unimart.com/..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
           </div>
 
           {/* Subida a Supabase Storage o URL de fotografía */}
-          <div className="p-4 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/35 space-y-3">
+          <div className="p-4 rounded-2xl bg-white/5 border border-[#D4AF37]/30 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <span className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E]">
+                <span className="block text-xs font-bold uppercase tracking-wider text-[#F3D98B]">
                   Fotografía de referencia (Opcional)
                 </span>
-                <span className="text-[11px] text-gray-600">
+                <span className="text-[11px] text-slate-400">
                   Sube un archivo JPG, PNG o WEBP (máx. 5 MB) o pega un enlace de imagen.
                 </span>
               </div>
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold cursor-pointer hover:bg-[#173D2B] transition-colors shrink-0">
-                <ImagePlus className="w-4 h-4 text-[#D4AF37]" />
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-extrabold cursor-pointer transition-colors shrink-0">
+                <ImagePlus className="w-4 h-4" />
                 <span>{isUploadingImage ? 'Subiendo...' : 'Subir foto'}</span>
                 <input
                   type="file"
@@ -486,7 +488,7 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
               placeholder="O pega aquí la URL directa de una imagen (https://...)"
-              className="w-full px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs focus:outline-none focus:border-[#0F2D1E]"
+              className="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
             />
 
             {imageUrl && (
@@ -502,7 +504,7 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
                     setImageUrl('');
                     setImageStoragePath('');
                   }}
-                  className="text-xs font-semibold text-[#9E1B1E] hover:underline"
+                  className="text-xs font-semibold text-red-300 hover:underline cursor-pointer"
                 >
                   Quitar fotografía
                 </button>
@@ -511,7 +513,7 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2D1E] mb-1">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
               Descripción, talla, color o detalles (Opcional)
             </label>
             <textarea
@@ -519,7 +521,7 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Especifica talla, color preferido, aroma o cualquier consejo útil para tu amigo secreto..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
             />
           </div>
 
@@ -527,14 +529,14 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+              className="px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 text-sm font-semibold text-slate-200 hover:bg-white/10 cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSaving || isUploadingImage}
-              className="px-6 py-2.5 rounded-xl bg-[#9E1B1E] hover:bg-[#7F1215] text-white text-sm font-bold shadow-md disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-sm font-extrabold shadow-lg disabled:opacity-50 cursor-pointer"
             >
               {isSaving
                 ? 'Guardando...'

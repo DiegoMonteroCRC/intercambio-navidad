@@ -259,14 +259,14 @@ export const RecipientUpdatesPopupModal: React.FC<
       role="dialog"
       aria-modal="true"
       aria-labelledby="recipient-popup-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
     >
-      <div className="w-full max-w-lg rounded-3xl bg-[#FBF8F3] border-2 border-[#D4AF37] shadow-2xl overflow-hidden">
+      <div className="w-full max-w-lg rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden">
         {/* Encabezado festivo confidencial */}
-        <div className="bg-gradient-to-r from-[#0F2D1E] via-[#173D2B] to-[#0F2D1E] text-white px-5 sm:px-6 py-4 border-b border-[#D4AF37]/40 flex items-start justify-between gap-3">
+        <div className="bg-gradient-to-r from-emerald-950/80 via-[#0D1E18]/90 to-[#2B0E11]/80 px-5 sm:px-6 py-4 border-b border-white/10 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#9E1B1E] border border-[#D4AF37] flex items-center justify-center shrink-0 shadow-md">
-              <BellRing className="w-5 h-5 text-[#FEF08A] animate-bounce" />
+            <div className="w-11 h-11 rounded-2xl bg-[#9E1B1E]/80 border border-[#D4AF37]/60 flex items-center justify-center shrink-0 shadow-lg">
+              <BellRing className="w-5 h-5 text-[#F3D98B] animate-bounce" />
             </div>
             <div>
               <div className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37]">
@@ -286,7 +286,7 @@ export const RecipientUpdatesPopupModal: React.FC<
             type="button"
             onClick={onDismissOnly}
             aria-label="Cerrar notificación"
-            className="p-1.5 rounded-xl text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -294,29 +294,29 @@ export const RecipientUpdatesPopupModal: React.FC<
 
         {/* Cuerpo del Pop-up */}
         <div className="p-5 sm:p-6 space-y-4">
-          <div className="p-3.5 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/45 flex items-center gap-3">
+          <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
             <span className="text-3xl shrink-0">
               {recipientMember.avatar_emoji}
             </span>
-            <div className="text-xs text-[#1A2E22] leading-relaxed">
+            <div className="text-xs text-slate-200 leading-relaxed">
               La persona a quien te corresponde regalarle (
-              <strong className="text-[#9E1B1E] text-sm">
+              <strong className="text-[#F3D98B] text-sm">
                 {recipientMember.display_name}
               </strong>
               ) realizó movimientos en su lista de deseos:
               <div className="flex flex-wrap items-center gap-2 mt-1.5">
                 {addedCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[11px]">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-bold text-[11px]">
                     +{addedCount} agregado(s)
                   </span>
                 )}
                 {modifiedCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">
+                  <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 font-bold text-[11px]">
                     ✎ {modifiedCount} modificado(s)
                   </span>
                 )}
                 {deletedCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-900 font-bold text-[11px]">
+                  <span className="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/30 text-red-300 font-bold text-[11px]">
                     −{deletedCount} eliminado(s)
                   </span>
                 )}
@@ -332,19 +332,19 @@ export const RecipientUpdatesPopupModal: React.FC<
                   label: 'Nuevo regalo agregado',
                   icon: PlusCircle,
                   classes:
-                    'bg-emerald-50 border-emerald-200 text-emerald-900',
-                  pillClasses: 'bg-emerald-700 text-white',
+                    'bg-emerald-500/10 border-emerald-400/25 text-emerald-100',
+                  pillClasses: 'bg-emerald-600 text-white',
                 },
                 modified: {
                   label: 'Regalo modificado',
                   icon: Edit3,
-                  classes: 'bg-amber-50 border-amber-200 text-amber-950',
+                  classes: 'bg-amber-500/10 border-amber-400/25 text-amber-100',
                   pillClasses: 'bg-amber-600 text-white',
                 },
                 deleted: {
                   label: 'Eliminado de su lista',
                   icon: Trash2,
-                  classes: 'bg-red-50 border-red-200 text-red-950',
+                  classes: 'bg-red-500/10 border-red-400/25 text-red-100',
                   pillClasses: 'bg-[#9E1B1E] text-white',
                 },
               }[alert.changeType];
@@ -365,13 +365,13 @@ export const RecipientUpdatesPopupModal: React.FC<
                         >
                           {badge.label}
                         </span>
-                        <span className="text-[11px] opacity-75">
+                        <span className="text-[11px] text-slate-400">
                           {formatCostaRicaDateTime(alert.timestamp)}
                         </span>
                       </div>
                       <p
-                        className={`font-bold text-sm mt-1 break-words ${
-                          alert.changeType === 'deleted' ? 'line-through' : ''
+                        className={`font-bold text-sm mt-1 break-words text-white ${
+                          alert.changeType === 'deleted' ? 'line-through opacity-75' : ''
                         }`}
                       >
                         {alert.giftName}
@@ -379,7 +379,7 @@ export const RecipientUpdatesPopupModal: React.FC<
                     </div>
                   </div>
 
-                  <span className="text-xs font-extrabold shrink-0 bg-white/80 px-2.5 py-1 rounded-xl border border-black/10">
+                  <span className="text-xs font-extrabold shrink-0 bg-black/35 text-[#F3D98B] px-2.5 py-1 rounded-xl border border-white/10">
                     {formatCRC(alert.approximatePriceCrc)}
                   </span>
                 </div>
@@ -392,16 +392,16 @@ export const RecipientUpdatesPopupModal: React.FC<
             <button
               type="button"
               onClick={onDismissOnly}
-              className="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
             >
               Entendido, ver después
             </button>
             <button
               type="button"
               onClick={onGoToRecipientWishlist}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F2D1E] hover:bg-[#173D2B] text-[#FEF08A] text-xs font-extrabold shadow-md border border-[#D4AF37] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-extrabold shadow-lg transition-colors cursor-pointer"
             >
-              <Gift className="w-4 h-4 text-[#D4AF37]" />
+              <Gift className="w-4 h-4" />
               <span>Ver lista de {recipientMember.display_name} ahora</span>
             </button>
           </div>

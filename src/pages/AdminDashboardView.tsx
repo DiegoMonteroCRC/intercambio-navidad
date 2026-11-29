@@ -565,69 +565,69 @@ export const AdminDashboardView: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
-      {/* TARJETAS DE INDICADORES ADMINISTRATIVOS (SECCIÓN 11) */}
+    <div className="space-y-6 text-[#F4F6F5]">
+      {/* BENTO GRID DE INDICADORES ADMINISTRATIVOS (SECCIÓN 11) */}
       {metrics && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-3">
+          <div className="lg:col-span-2 rounded-2xl glass-panel p-4">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Total Miembros
             </span>
-            <p className="text-2xl font-extrabold text-[#0F2D1E] mt-1">
+            <p className="text-2xl font-extrabold text-white mt-1">
               {metrics.totalMembers}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
+          <div className="lg:col-span-2 rounded-2xl glass-panel p-4">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Activos
             </span>
-            <p className="text-2xl font-extrabold text-emerald-800 mt-1">
+            <p className="text-2xl font-extrabold text-emerald-400 mt-1">
               {metrics.activeMembers}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
+          <div className="lg:col-span-2 rounded-2xl glass-panel p-4">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Con PIN Creado
             </span>
-            <p className="text-2xl font-extrabold text-[#0F2D1E] mt-1">
+            <p className="text-2xl font-extrabold text-[#F3D98B] mt-1">
               {metrics.membersWithPin} / {metrics.activeMembers}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
+          <div className="lg:col-span-2 rounded-2xl glass-panel p-4">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Con Lista Creada
             </span>
-            <p className="text-2xl font-extrabold text-[#0F2D1E] mt-1">
+            <p className="text-2xl font-extrabold text-white mt-1">
               {metrics.membersWithWishlist}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
+          <div className="lg:col-span-2 rounded-2xl glass-panel p-4">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Total Regalos
             </span>
-            <p className="text-2xl font-extrabold text-[#9E1B1E] mt-1">
+            <p className="text-2xl font-extrabold text-red-400 mt-1">
               {metrics.totalActiveGifts}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
+          <div className="lg:col-span-2 rounded-2xl glass-panel p-4">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Sin Opciones Aún
             </span>
-            <p className="text-2xl font-extrabold text-amber-700 mt-1">
+            <p className="text-2xl font-extrabold text-amber-300 mt-1">
               {metrics.membersWithoutGifts.length}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
-              Estado Sorteo
+          <div className="col-span-1 sm:col-span-2 lg:col-span-6 rounded-2xl glass-panel-gold p-4 flex items-center justify-between gap-3">
+            <span className="text-[11px] font-bold text-[#F3D98B] uppercase tracking-wider">
+              Estado del Sorteo
             </span>
-            <p className="text-sm font-extrabold text-[#0F2D1E] mt-2">
+            <p className="text-sm font-extrabold text-white">
               {metrics.drawStatus === 'executed'
                 ? '✅ Ejecutado'
                 : metrics.drawStatus === 'invalidated'
@@ -636,11 +636,11 @@ export const AdminDashboardView: React.FC = () => {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-2xs">
-            <span className="text-[11px] font-bold text-gray-500 uppercase">
-              Fecha Evento
+          <div className="col-span-1 sm:col-span-2 lg:col-span-6 rounded-2xl glass-panel p-4 flex items-center justify-between gap-3">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              Fecha del Evento
             </span>
-            <p className="text-xs font-extrabold text-[#0F2D1E] mt-2">
+            <p className="text-sm font-extrabold text-[#F3D98B]">
               {activeEvent.event_date}
             </p>
           </div>
@@ -649,11 +649,11 @@ export const AdminDashboardView: React.FC = () => {
 
       {/* Alerta de participantes que todavía no tienen opciones de regalo */}
       {metrics && metrics.membersWithoutGifts.length > 0 && (
-        <div className="rounded-2xl bg-[#FEF3C7] border border-[#D4AF37] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E4300]">
+        <div className="rounded-2xl bg-amber-500/15 backdrop-blur-md border border-[#D4AF37]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-[#B45309] shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-[#F3D98B] shrink-0" />
             <span>
-              <strong>Participantes que todavía no tienen opciones de regalo:</strong>{' '}
+              <strong className="text-[#F3D98B]">Participantes sin opciones de regalo:</strong>{' '}
               {metrics.membersWithoutGifts
                 .map((m) => `${m.avatar_emoji} ${m.display_name}`)
                 .join(', ')}
@@ -662,7 +662,7 @@ export const AdminDashboardView: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveSection('wishlists')}
-            className="font-extrabold underline cursor-pointer"
+            className="font-extrabold text-[#F3D98B] underline cursor-pointer"
           >
             Ayudarles a registrar un regalo →
           </button>
@@ -681,8 +681,8 @@ export const AdminDashboardView: React.FC = () => {
               onClick={() => setActiveSection(sec.id)}
               className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-[#0F2D1E] text-[#FEF08A] shadow-md border border-[#D4AF37]'
-                  : 'bg-white text-[#0F2D1E] hover:bg-[#F3EDE2] border border-[#D4AF37]/35'
+                  ? 'bg-[#D4AF37] text-[#070D0B] shadow-lg'
+                  : 'glass-panel text-slate-200 hover:bg-white/10'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -696,13 +696,13 @@ export const AdminDashboardView: React.FC = () => {
       {activeSection === 'events' && (
         <form
           onSubmit={handleSaveEventConfig}
-          className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-4"
+          className="rounded-3xl glass-panel p-6 space-y-4"
         >
           <div>
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+            <h3 className="text-xl font-bold text-white">
               1. Gestión y Configuración del Evento Actual
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Modifica fechas, presupuesto recomendado en colones (CRC), estado y
               reglas de visibilidad del evento.
             </p>
@@ -710,7 +710,7 @@ export const AdminDashboardView: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
                 Nombre del Evento *
               </label>
               <input
@@ -718,18 +718,18 @@ export const AdminDashboardView: React.FC = () => {
                 required
                 value={evName}
                 onChange={(e) => setEvName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
                 Estado del Evento *
               </label>
               <select
                 value={evStatus}
                 onChange={(e) => setEvStatus(e.target.value as EventStatus)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               >
                 <option value="draft">Borrador (En preparación)</option>
                 <option value="active">Activo (Abierto a participantes)</option>
@@ -739,7 +739,7 @@ export const AdminDashboardView: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
                 Fecha de Realización *
               </label>
               <input
@@ -747,12 +747,12 @@ export const AdminDashboardView: React.FC = () => {
                 required
                 value={evDate}
                 onChange={(e) => setEvDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
                 Fecha Límite para Agregar Regalos *
               </label>
               <input
@@ -760,12 +760,12 @@ export const AdminDashboardView: React.FC = () => {
                 required
                 value={evDeadline}
                 onChange={(e) => setEvDeadline(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
                 Presupuesto Recomendado (₡ Colones) *
               </label>
               <input
@@ -775,12 +775,12 @@ export const AdminDashboardView: React.FC = () => {
                 value={evBudget}
                 onChange={(e) => setEvBudget(e.target.value.replace(/[^\d]/g, ''))}
                 placeholder="Ej: 20000 o cualquier monto"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
                 Máximo de Regalos por Participante *
               </label>
               <input
@@ -790,27 +790,27 @@ export const AdminDashboardView: React.FC = () => {
                 max={50}
                 value={evMaxGifts}
                 onChange={(e) => setEvMaxGifts(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+            <label className="block text-xs font-bold uppercase text-white mb-1">
               Descripción e instrucciones familiares
             </label>
             <textarea
               rows={3}
               value={evDesc}
               onChange={(e) => setEvDesc(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
             />
           </div>
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-[#0F2D1E] hover:bg-[#173D2B] text-white text-xs font-bold shadow-md cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-bold shadow-md cursor-pointer"
             >
               Guardar configuración del evento
             </button>
@@ -833,18 +833,18 @@ export const AdminDashboardView: React.FC = () => {
           {/* Formulario para registrar nuevo participante */}
           <form
             onSubmit={handleRegisterParticipant}
-            className="rounded-3xl bg-white border border-[#D4AF37]/45 p-5 sm:p-6 space-y-4"
+            className="rounded-3xl glass-panel p-5 sm:p-6 space-y-4"
           >
             <div className="flex items-center gap-2">
               <UserPlus className="w-5 h-5 text-[#9E1B1E]" />
-              <h3 className="text-lg font-bold text-[#0F2D1E]">
+              <h3 className="text-lg font-bold text-white">
                 Registrar Nuevo Participante en {activeEvent.name}
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                <label className="block text-xs font-bold uppercase text-white mb-1">
                   Nombre visible *
                 </label>
                 <input
@@ -853,18 +853,18 @@ export const AdminDashboardView: React.FC = () => {
                   value={newMemberName}
                   onChange={(e) => setNewMemberName(e.target.value)}
                   placeholder="Ej: Tía Laura"
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                <label className="block text-xs font-bold uppercase text-white mb-1">
                   Avatar navideño
                 </label>
                 <select
                   value={newMemberEmoji}
                   onChange={(e) => setNewMemberEmoji(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
                 >
                   {EMOJI_CHOICES.map((em) => (
                     <option key={em} value={em}>
@@ -875,7 +875,7 @@ export const AdminDashboardView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                <label className="block text-xs font-bold uppercase text-white mb-1">
                   Rol inicial
                 </label>
                 <select
@@ -883,7 +883,7 @@ export const AdminDashboardView: React.FC = () => {
                   onChange={(e) =>
                     setNewMemberRole(e.target.value as MemberRole)
                   }
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
                 >
                   <option value="participant">Participante</option>
                   <option value="admin">Administrador</option>
@@ -900,7 +900,7 @@ export const AdminDashboardView: React.FC = () => {
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F2D1E]">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-white">
               <input
                 type="checkbox"
                 checked={newMemberInDraw}
@@ -912,15 +912,15 @@ export const AdminDashboardView: React.FC = () => {
           </form>
 
           {/* Tabla / Tarjetas de participantes registrados */}
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-5 sm:p-6 space-y-4">
-            <h3 className="text-lg font-bold text-[#0F2D1E]">
+          <div className="rounded-3xl glass-panel p-5 sm:p-6 space-y-4">
+            <h3 className="text-lg font-bold text-white">
               Participantes Registrados ({activeNonDeletedMembers.length})
             </h3>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-gray-200 text-gray-500 uppercase">
+                  <tr className="border-b border-white/10 text-slate-400 uppercase">
                     <th className="py-2.5 px-3">Participante</th>
                     <th className="py-2.5 px-3">Estado</th>
                     <th className="py-2.5 px-3">PIN 6 Dígitos</th>
@@ -929,15 +929,15 @@ export const AdminDashboardView: React.FC = () => {
                     <th className="py-2.5 px-3 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-white/10">
                   {activeNonDeletedMembers.map((m) => (
-                    <tr key={m.id} className="hover:bg-[#FBF8F3]">
-                      <td className="py-3 px-3 font-bold text-[#0F2D1E]">
+                    <tr key={m.id} className="hover:bg-white/5">
+                      <td className="py-3 px-3 font-bold text-white">
                         <div className="flex items-center gap-2.5">
                           <span className="text-xl">{m.avatar_emoji}</span>
                           <div>
                             <div>{m.display_name}</div>
-                            <span className="text-[10px] text-gray-500 uppercase">
+                            <span className="text-[10px] text-slate-400 uppercase">
                               {m.role === 'admin'
                                 ? '🛡️ Administrador'
                                 : 'Participante'}
@@ -970,7 +970,7 @@ export const AdminDashboardView: React.FC = () => {
                           className={`px-2.5 py-1 rounded-full font-bold cursor-pointer ${
                             m.is_active
                               ? 'bg-emerald-100 text-emerald-900'
-                              : 'bg-gray-200 text-gray-600'
+                              : 'bg-gray-200 text-slate-300'
                           }`}
                         >
                           {m.is_active ? 'Activo' : 'Inactivo'}
@@ -1024,7 +1024,7 @@ export const AdminDashboardView: React.FC = () => {
                               setPinResetMode('require_new_pin_on_login');
                               setTempPinValue('');
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F3EDE2] hover:bg-[#D4AF37]/40 text-[#0F2D1E] font-bold cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-[#D4AF37]/25 text-[#F3D98B] border border-white/10 font-bold cursor-pointer"
                             title="Configurar o restablecer PIN"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
@@ -1074,12 +1074,12 @@ export const AdminDashboardView: React.FC = () => {
 
       {/* SECCIÓN 3: GESTIÓN DE MÚLTIPLES ADMINISTRADORES POR EVENTO */}
       {activeSection === 'admins' && (
-        <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-4">
+        <div className="rounded-3xl glass-panel p-6 space-y-4">
           <div>
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+            <h3 className="text-xl font-bold text-white">
               3. Gestión de Administradores del Evento
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Puedes asignar varios administradores por evento. Siempre debe
               existir al menos un administrador activo.
             </p>
@@ -1094,10 +1094,10 @@ export const AdminDashboardView: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{m.avatar_emoji}</span>
                   <div>
-                    <p className="font-bold text-sm text-[#0F2D1E]">
+                    <p className="font-bold text-sm text-white">
                       {m.display_name}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-slate-400">
                       {m.role === 'admin'
                         ? '🛡️ Administrador actual'
                         : 'Participante'}
@@ -1138,7 +1138,7 @@ export const AdminDashboardView: React.FC = () => {
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                     m.role === 'admin'
                       ? 'bg-[#9E1B1E]/15 text-[#9E1B1E] hover:bg-[#9E1B1E]/25'
-                      : 'bg-[#0F2D1E] text-white hover:bg-[#173D2B]'
+                      : 'bg-[#D4AF37] text-[#070D0B] hover:bg-[#173D2B]'
                   }`}
                 >
                   {m.role === 'admin' ? 'Quitar Admin' : 'Hacer Admin'}
@@ -1152,12 +1152,12 @@ export const AdminDashboardView: React.FC = () => {
       {/* SECCIÓN 4: GESTIÓN ADMINISTRATIVA DE TODAS LAS LISTAS DE DESEOS */}
       {activeSection === 'wishlists' && (
         <div className="space-y-5">
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-3xl glass-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-xl font-bold text-[#0F2D1E]">
+              <h3 className="text-xl font-bold text-white">
                 4. Supervisión y Gestión de Listas de Deseos
               </h3>
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-slate-300">
                 Como administrador puedes consultar todas las listas y ayudar a
                 cualquier familiar a registrar o editar sus opciones de regalo.
               </p>
@@ -1167,16 +1167,16 @@ export const AdminDashboardView: React.FC = () => {
           {allWishlists.map((item) => (
             <div
               key={item.member.id}
-              className="rounded-3xl bg-white border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4"
+              className="rounded-3xl glass-panel p-5 sm:p-6 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{item.member.avatar_emoji}</span>
                   <div>
-                    <h4 className="font-bold text-base text-[#0F2D1E]">
+                    <h4 className="font-bold text-base text-white">
                       {item.member.display_name} ({item.gifts.length} regalos)
                     </h4>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-slate-400">
                       Privacidad elegida:{' '}
                       {item.allowAllParticipantsView
                         ? '🌐 Visible para todo el evento'
@@ -1192,7 +1192,7 @@ export const AdminDashboardView: React.FC = () => {
                     setAdminEditingGift(null);
                     setIsAdminGiftModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D4AF37] text-[#070D0B] text-xs font-bold self-start sm:self-auto cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>Agregar regalo a {item.member.display_name}</span>
@@ -1200,7 +1200,7 @@ export const AdminDashboardView: React.FC = () => {
               </div>
 
               {item.gifts.length === 0 ? (
-                <p className="text-xs text-gray-500 italic">
+                <p className="text-xs text-slate-400 italic">
                   Sin opciones de regalo registradas todavía.
                 </p>
               ) : (
@@ -1239,11 +1239,11 @@ export const AdminDashboardView: React.FC = () => {
       {/* SECCIÓN 5: CONFIGURACIÓN DEL SORTEO Y EXCLUSIONES (SECCIÓN 8.1) */}
       {activeSection === 'draw-config' && (
         <div className="space-y-5">
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-4">
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+          <div className="rounded-3xl glass-panel p-6 space-y-4">
+            <h3 className="text-xl font-bold text-white">
               5. Configuración Previa y Restricciones del Sorteo
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Define qué relaciones o parejas no deben asignarse entre sí
               durante el sorteo automático o manual. El algoritmo garantiza que
               todas las exclusiones se respeten estrictamente.
@@ -1251,18 +1251,18 @@ export const AdminDashboardView: React.FC = () => {
 
             <form
               onSubmit={handleAddExclusion}
-              className="p-4 rounded-2xl bg-[#FBF8F3] border border-[#D4AF37]/40 space-y-3"
+              className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3"
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                  <label className="block text-xs font-bold uppercase text-white mb-1">
                     Participante A *
                   </label>
                   <select
                     required
                     value={exGiverId}
                     onChange={(e) => setExGiverId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-[#0D1A15] border border-white/15 text-white text-xs"
                   >
                     <option value="">Seleccionar...</option>
                     {drawIncludedMembers.map((m) => (
@@ -1274,14 +1274,14 @@ export const AdminDashboardView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                  <label className="block text-xs font-bold uppercase text-white mb-1">
                     No puede regalarle a (Participante B) *
                   </label>
                   <select
                     required
                     value={exReceiverId}
                     onChange={(e) => setExReceiverId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-[#0D1A15] border border-white/15 text-white text-xs"
                   >
                     <option value="">Seleccionar...</option>
                     {drawIncludedMembers
@@ -1295,7 +1295,7 @@ export const AdminDashboardView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#0F2D1E] mb-1">
+                  <label className="block text-xs font-bold uppercase text-white mb-1">
                     Motivo familiar (Opcional)
                   </label>
                   <input
@@ -1303,13 +1303,13 @@ export const AdminDashboardView: React.FC = () => {
                     value={exReason}
                     onChange={(e) => setExReason(e.target.value)}
                     placeholder="Ej: Esposos / Se regalaron el año pasado"
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-[#0D1A15] border border-white/15 text-white text-xs"
                   />
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0F2D1E] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
                   <input
                     type="checkbox"
                     checked={exBidirectional}
@@ -1323,7 +1323,7 @@ export const AdminDashboardView: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#070D0B] text-xs font-bold cursor-pointer"
                 >
                   + Agregar Restricción
                 </button>
@@ -1332,11 +1332,11 @@ export const AdminDashboardView: React.FC = () => {
 
             {/* Lista de exclusiones activas */}
             <div className="space-y-2">
-              <h4 className="text-xs font-extrabold uppercase text-[#0F2D1E]">
+              <h4 className="text-xs font-extrabold uppercase text-white">
                 Exclusiones Configuradas ({exclusions.length})
               </h4>
               {exclusions.length === 0 ? (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-400">
                   No hay restricciones adicionales (solo aplica la regla base de
                   no regalarse a sí mismo).
                 </p>
@@ -1352,7 +1352,7 @@ export const AdminDashboardView: React.FC = () => {
                     return (
                       <div
                         key={ex.id}
-                        className="p-3 rounded-xl bg-[#F3EDE2] border border-[#D4AF37]/40 flex items-center justify-between gap-2 text-xs"
+                        className="p-3 rounded-xl bg-white/5 border border-[#D4AF37]/30 flex items-center justify-between gap-2 text-xs"
                       >
                         <div>
                           <strong>{giver?.display_name}</strong>{' '}
@@ -1363,7 +1363,7 @@ export const AdminDashboardView: React.FC = () => {
                           </span>{' '}
                           <strong>{receiver?.display_name}</strong>
                           {ex.reason && (
-                            <span className="text-gray-600">
+                            <span className="text-slate-300">
                               {' '}
                               · ({ex.reason})
                             </span>
@@ -1403,10 +1403,10 @@ export const AdminDashboardView: React.FC = () => {
                   <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
                     ✅ Sorteo Activo #{metrics.activeDrawSession.version_number}
                   </span>
-                  <h3 className="text-2xl font-bold text-[#0F2D1E] mt-2">
+                  <h3 className="text-2xl font-bold text-white mt-2">
                     El sorteo ya fue ejecutado
                   </h3>
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-slate-300">
                     Ejecutado por{' '}
                     <strong>{metrics.activeDrawSession.executed_by_name}</strong>{' '}
                     el{' '}
@@ -1469,15 +1469,15 @@ export const AdminDashboardView: React.FC = () => {
               </div>
 
               {/* Modalidad Manual Supervisada (Sección 9) */}
-              <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-4">
+              <div className="rounded-3xl glass-panel p-6 space-y-4">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-[#F3EDE2] text-[#0F2D1E] text-xs font-extrabold uppercase">
+                  <span className="px-3 py-1 rounded-full bg-white/10 text-[#F3D98B] border border-white/15 text-xs font-extrabold uppercase">
                     Modalidad Manual (Sección 9)
                   </span>
-                  <h3 className="text-xl font-bold text-[#0F2D1E] mt-2">
+                  <h3 className="text-xl font-bold text-white mt-2">
                     Asignación Manual Validada
                   </h3>
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-slate-300">
                     Si realizaron el sorteo con papelitos físicos, registra aquí
                     las parejas. El sistema validará que nadie se regale a sí
                     mismo ni reciba más de una asignación.
@@ -1488,9 +1488,9 @@ export const AdminDashboardView: React.FC = () => {
                   {drawIncludedMembers.map((giver) => (
                     <div
                       key={giver.id}
-                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FBF8F3] border border-gray-200 text-xs"
+                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs"
                     >
-                      <span className="font-bold text-[#0F2D1E]">
+                      <span className="font-bold text-white">
                         {giver.avatar_emoji} {giver.display_name} regala a:
                       </span>
                       <select
@@ -1501,7 +1501,7 @@ export const AdminDashboardView: React.FC = () => {
                             [giver.id]: e.target.value,
                           }))
                         }
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-gray-300 font-semibold text-[#0F2D1E]"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#0D1A15] border border-white/15 text-white font-semibold text-white"
                       >
                         <option value="">Seleccionar destinatario...</option>
                         {drawIncludedMembers
@@ -1534,7 +1534,7 @@ export const AdminDashboardView: React.FC = () => {
                   type="button"
                   disabled={!manualValidation.isValid}
                   onClick={() => void handleExecuteManualDraw()}
-                  className="w-full py-3 px-4 rounded-xl bg-[#0F2D1E] hover:bg-[#173D2B] text-white text-xs font-extrabold disabled:opacity-40 cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-extrabold disabled:opacity-40 cursor-pointer"
                 >
                   Guardar Sorteo Manual Validado
                 </button>
@@ -1547,11 +1547,11 @@ export const AdminDashboardView: React.FC = () => {
       {/* SECCIÓN 7: HISTORIAL DE ASIGNACIONES Y SORTEOS */}
       {activeSection === 'draw-history' && (
         <div className="space-y-5">
-          <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-4">
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+          <div className="rounded-3xl glass-panel p-6 space-y-4">
+            <h3 className="text-xl font-bold text-white">
               7. Estado de Revelación e Historial de Sorteos
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Por confidencialidad (Sección 8.4), las parejas asignadas están
               protegidas. Aquí puedes verificar quiénes ya abrieron su tarjeta
               secreta y consultar el historial de sorteos anteriores.
@@ -1562,12 +1562,12 @@ export const AdminDashboardView: React.FC = () => {
                 {drawHistory.activeSessionProgress.map((item) => (
                   <div
                     key={item.giverId}
-                    className="p-3.5 rounded-2xl bg-[#FBF8F3] border border-[#D4AF37]/40 flex items-center justify-between gap-2 text-xs"
+                    className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-xl">{item.giverEmoji}</span>
                       <div>
-                        <p className="font-bold text-[#0F2D1E]">
+                        <p className="font-bold text-white">
                           {item.giverName}
                         </p>
                         {item.receiverNameIfAllowed && (
@@ -1593,21 +1593,21 @@ export const AdminDashboardView: React.FC = () => {
             )}
 
             <div className="space-y-2 pt-3">
-              <h4 className="text-xs font-extrabold uppercase text-[#0F2D1E]">
+              <h4 className="text-xs font-extrabold uppercase text-white">
                 Historial Completo de Ejecuciones ({drawHistory.sessions.length})
               </h4>
               {drawHistory.sessions.length === 0 ? (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-400">
                   Aún no se ha ejecutado ningún sorteo en este evento.
                 </p>
               ) : (
                 drawHistory.sessions.map((ds) => (
                   <div
                     key={ds.id}
-                    className="p-4 rounded-2xl border border-gray-200 bg-[#FBF8F3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    className="p-4 rounded-2xl border border-white/10 bg-[#FBF8F3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                   >
                     <div>
-                      <span className="font-extrabold text-[#0F2D1E]">
+                      <span className="font-extrabold text-white">
                         Sorteo #{ds.version_number} ({ds.mode.toUpperCase()})
                       </span>{' '}
                       · Ejecutado por <strong>{ds.executed_by_name}</strong> el{' '}
@@ -1624,7 +1624,7 @@ export const AdminDashboardView: React.FC = () => {
                       className={`px-3 py-1 rounded-full font-bold self-start sm:self-auto ${
                         ds.status === 'active'
                           ? 'bg-emerald-100 text-emerald-900'
-                          : 'bg-gray-200 text-gray-700'
+                          : 'bg-gray-200 text-slate-200'
                       }`}
                     >
                       {ds.status === 'active' ? 'Vigente' : 'Invalidado'}
@@ -1639,22 +1639,22 @@ export const AdminDashboardView: React.FC = () => {
 
       {/* SECCIÓN 8: PAPELERA GENERAL (RECUPERACIÓN DE REGISTROS ELIMINADOS) */}
       {activeSection === 'trash' && (
-        <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-6">
+        <div className="rounded-3xl glass-panel p-6 space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+            <h3 className="text-xl font-bold text-white">
               8. Papelera de Recuperación del Evento
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Recupera participantes o regalos eliminados lógicamente.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-[#0F2D1E]">
+            <h4 className="text-sm font-bold text-white">
               Participantes en Papelera ({trashData.deletedMembers.length})
             </h4>
             {trashData.deletedMembers.length === 0 ? (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-slate-400">
                 No hay participantes en la papelera.
               </p>
             ) : (
@@ -1662,7 +1662,7 @@ export const AdminDashboardView: React.FC = () => {
                 {trashData.deletedMembers.map((dm) => (
                   <div
                     key={dm.id}
-                    className="p-3.5 rounded-2xl bg-[#FBF8F3] border border-gray-200 flex items-center justify-between"
+                    className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between"
                   >
                     <span className="text-xs font-bold">
                       {dm.avatar_emoji} {dm.display_name}
@@ -1681,7 +1681,7 @@ export const AdminDashboardView: React.FC = () => {
                           title: `${dm.display_name} fue restaurado`,
                         });
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#D4AF37] text-[#070D0B] text-xs font-bold cursor-pointer"
                     >
                       <ArchiveRestore className="w-3.5 h-3.5" />
                       <span>Restaurar</span>
@@ -1693,11 +1693,11 @@ export const AdminDashboardView: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-[#0F2D1E]">
+            <h4 className="text-sm font-bold text-white">
               Regalos en Papelera ({trashData.deletedGifts.length})
             </h4>
             {trashData.deletedGifts.length === 0 ? (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-slate-400">
                 No hay regalos eliminados en la papelera.
               </p>
             ) : (
@@ -1731,12 +1731,12 @@ export const AdminDashboardView: React.FC = () => {
 
       {/* SECCIÓN 9: AUDITORÍA INMUTABLE (SECCIÓN 12) */}
       {activeSection === 'audit' && (
-        <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-4">
+        <div className="rounded-3xl glass-panel p-6 space-y-4">
           <div>
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+            <h3 className="text-xl font-bold text-white">
               9. Registro Inmutable de Auditoría ({auditLogs.length} eventos)
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Bitácora cronológica de operaciones sensibles (creación/edición de
               eventos, participantes, regalos, cambios de PIN y sorteos).
             </p>
@@ -1746,20 +1746,20 @@ export const AdminDashboardView: React.FC = () => {
             {auditLogs.map((log) => (
               <div
                 key={log.id}
-                className="p-3.5 rounded-2xl bg-[#FBF8F3] border border-[#D4AF37]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-[#0F2D1E] text-[#D4AF37] font-mono text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-[#D4AF37]/20 text-[#F3D98B] border border-[#D4AF37]/40 font-mono text-[10px] font-bold">
                       {log.action_type}
                     </span>
-                    <span className="font-bold text-[#0F2D1E]">
+                    <span className="font-bold text-white">
                       {log.actor_name}
                     </span>
                   </div>
-                  <p className="text-gray-700">{log.summary}</p>
+                  <p className="text-slate-200">{log.summary}</p>
                 </div>
-                <span className="text-[11px] text-gray-500 shrink-0">
+                <span className="text-[11px] text-slate-400 shrink-0">
                   {formatCostaRicaDateTime(log.created_at)}
                 </span>
               </div>
@@ -1770,18 +1770,18 @@ export const AdminDashboardView: React.FC = () => {
 
       {/* SECCIÓN 10: CONFIGURACIÓN GENERAL Y RESPALDOS CLOUD (SECCIÓN 16) */}
       {activeSection === 'settings' && (
-        <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-6 space-y-6">
+        <div className="rounded-3xl glass-panel p-6 space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-[#0F2D1E]">
+            <h3 className="text-xl font-bold text-white">
               10. Configuración General, Privacidad y Respaldos en la Nube
             </h3>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-slate-300">
               Exporta copias de respaldo completas o configura permisos
               especiales del evento.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#FBF8F3] border border-[#D4AF37]/40 space-y-3">
+          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
             <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
@@ -1800,11 +1800,11 @@ export const AdminDashboardView: React.FC = () => {
                 className="mt-1 w-4 h-4 accent-[#0F2D1E]"
               />
               <div>
-                <span className="block text-xs font-bold text-[#0F2D1E]">
+                <span className="block text-xs font-bold text-white">
                   Permitir que los administradores consulten la tabla de
                   asignaciones en caso de emergencia
                 </span>
-                <span className="text-[11px] text-gray-600">
+                <span className="text-[11px] text-slate-300">
                   Por defecto está DESACTIVADO para que el sorteo también sea
                   secreto para los administradores que participan.
                 </span>
@@ -1813,30 +1813,30 @@ export const AdminDashboardView: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/40 space-y-3">
-              <h4 className="font-bold text-sm text-[#0F2D1E] flex items-center gap-2">
-                <Download className="w-4 h-4 text-[#0F2D1E]" />
+            <div className="p-5 rounded-2xl bg-white/5 border border-[#D4AF37]/30 space-y-3">
+              <h4 className="font-bold text-sm text-white flex items-center gap-2">
+                <Download className="w-4 h-4 text-white" />
                 <span>Exportar Respaldo Completo (JSON Cloud)</span>
               </h4>
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-slate-300">
                 Descarga una copia íntegra con todos los eventos, participantes,
                 listas de deseos, sorteos e historial de auditoría.
               </p>
               <button
                 type="button"
                 onClick={handleDownloadBackup}
-                className="px-4 py-2.5 rounded-xl bg-[#0F2D1E] text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#D4AF37] text-[#070D0B] text-xs font-bold cursor-pointer"
               >
                 Descargar respaldo ahora
               </button>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/40 space-y-3">
-              <h4 className="font-bold text-sm text-[#0F2D1E] flex items-center gap-2">
+            <div className="p-5 rounded-2xl bg-white/5 border border-[#D4AF37]/30 space-y-3">
+              <h4 className="font-bold text-sm text-white flex items-center gap-2">
                 <Upload className="w-4 h-4 text-[#9E1B1E]" />
                 <span>Restaurar desde Copia de Respaldo</span>
               </h4>
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-slate-300">
                 Importa un archivo JSON previamente exportado por Navidad
                 Familiar.
               </p>
@@ -1918,10 +1918,10 @@ export const AdminDashboardView: React.FC = () => {
         onConfirm={() => void handleExecuteAutomaticDraw()}
       >
         <div className="p-3.5 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/50 text-xs space-y-1">
-          <p className="font-bold text-[#0F2D1E]">
+          <p className="font-bold text-white">
             Participantes incluidos ({drawIncludedMembers.length}):
           </p>
-          <p className="text-gray-700">
+          <p className="text-slate-200">
             {drawIncludedMembers
               .map((m) => `${m.avatar_emoji} ${m.display_name}`)
               .join(' · ')}
@@ -1945,7 +1945,7 @@ export const AdminDashboardView: React.FC = () => {
           value={resetReasonInput}
           onChange={(e) => setResetReasonInput(e.target.value)}
           placeholder="Ej: Se incorporó un familiar más antes de entregar regalos"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1A15] border border-white/15 text-white text-xs"
         />
       </ConfirmDialog>
 
@@ -1991,7 +1991,7 @@ export const AdminDashboardView: React.FC = () => {
                 setTempPinValue(e.target.value.replace(/\D/g, ''))
               }
               placeholder="Escribe los 6 dígitos numéricos"
-              className="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm tracking-widest font-bold"
+              className="w-full px-3.5 py-2 rounded-xl bg-[#0D1A15] border border-white/15 text-white text-sm tracking-widest font-bold"
             />
           )}
         </div>

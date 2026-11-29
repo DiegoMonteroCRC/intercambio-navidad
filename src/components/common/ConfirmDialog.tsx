@@ -1,5 +1,5 @@
 // =============================================================================
-// MODAL DE CONFIRMACIÓN PARA OPERACIONES SENSIBLES Y DESTRUCTIVAS
+// MODAL DE CONFIRMACIÓN GLASSMORPHISM PARA OPERACIONES SENSIBLES
 // =============================================================================
 
 import React from 'react';
@@ -33,24 +33,24 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   if (!isOpen) return null;
 
   const badgeStyle = {
-    danger: 'bg-[#9E1B1E]/10 text-[#9E1B1E] border-[#9E1B1E]/20',
-    warning: 'bg-[#D4AF37]/15 text-[#855800] border-[#D4AF37]/40',
-    festive: 'bg-[#0F2D1E]/10 text-[#0F2D1E] border-[#0F2D1E]/20',
+    danger: 'bg-[#9E1B1E]/25 text-[#FCA5A5] border-[#FCA5A5]/30',
+    warning: 'bg-[#D4AF37]/20 text-[#F3D98B] border-[#D4AF37]/40',
+    festive: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
   }[variant];
 
   const buttonStyle = {
-    danger: 'bg-[#9E1B1E] hover:bg-[#7F1215] text-white',
-    warning: 'bg-[#B38714] hover:bg-[#936E0E] text-white',
-    festive: 'bg-[#0F2D1E] hover:bg-[#173D2B] text-[#FBF8F3]',
+    danger: 'bg-[#9E1B1E] hover:bg-[#B91C1C] text-white border border-red-400/30',
+    warning: 'bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B]',
+    festive: 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/30',
   }[variant];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
     >
-      <div className="w-full max-w-md rounded-3xl bg-[#FBF8F3] border border-[#D4AF37]/40 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-md rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden">
         <div className="p-6">
           <div className="flex items-start justify-between gap-4">
             <div className={`p-3 rounded-2xl border ${badgeStyle}`}>
@@ -63,15 +63,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             <button
               type="button"
               onClick={onCancel}
-              className="p-1.5 rounded-xl text-gray-500 hover:bg-black/5"
+              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Cerrar diálogo"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <h3 className="text-xl font-bold text-[#0F2D1E] mt-4">{title}</h3>
-          <p className="text-sm text-[#3B4F41] mt-2 leading-relaxed">{description}</p>
+          <h3 className="text-xl font-bold text-white mt-4">{title}</h3>
+          <p className="text-sm text-slate-300 mt-2 leading-relaxed">{description}</p>
 
           {children && <div className="mt-4">{children}</div>}
 
@@ -80,7 +80,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               type="button"
               disabled={isLoading}
               onClick={onCancel}
-              className="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 text-sm font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
             >
               {cancelLabel}
             </button>
@@ -88,7 +88,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               type="button"
               disabled={isLoading}
               onClick={onConfirm}
-              className={`px-5 py-2.5 rounded-xl text-sm font-bold shadow-md transition-colors disabled:opacity-50 ${buttonStyle}`}
+              className={`px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg transition-colors disabled:opacity-50 cursor-pointer ${buttonStyle}`}
             >
               {isLoading ? 'Procesando...' : confirmLabel}
             </button>

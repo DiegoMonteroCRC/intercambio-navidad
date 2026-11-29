@@ -1,5 +1,5 @@
 // =============================================================================
-// CUENTA REGRESIVA EN VIVO — ZONA HORARIA AMERICA/COSTA_RICA
+// CUENTA REGRESIVA EN VIVO — ZONA HORARIA AMERICA/COSTA_RICA (GLASSMORPHISM)
 // =============================================================================
 
 import React, { useEffect, useState } from 'react';
@@ -34,14 +34,15 @@ export const EventCountdownBanner: React.FC<EventCountdownBannerProps> = ({
 
   if (compact) {
     return (
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F2D1E]/90 border border-[#D4AF37]/40 text-[#FBF8F3] text-xs font-medium">
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-[#D4AF37]/30 text-[#F4F6F5] text-xs font-medium">
         <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
         {countdown.isPast ? (
           <span>¡El evento ya se celebró!</span>
         ) : (
           <span>
-            Faltan <strong>{countdown.days}d</strong> <strong>{countdown.hours}h</strong>{' '}
-            <strong>{countdown.minutes}m</strong>
+            Faltan <strong className="text-[#F3D98B]">{countdown.days}d</strong>{' '}
+            <strong className="text-[#F3D98B]">{countdown.hours}h</strong>{' '}
+            <strong className="text-[#F3D98B]">{countdown.minutes}m</strong>
           </span>
         )}
       </div>
@@ -49,48 +50,46 @@ export const EventCountdownBanner: React.FC<EventCountdownBannerProps> = ({
   }
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-[#0F2D1E] via-[#173D2B] to-[#0F2D1E] text-[#FBF8F3] p-4 sm:p-5 border border-[#D4AF37]/35 shadow-lg">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-[#D4AF37]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Cuenta regresiva oficial (Hora Costa Rica)</span>
-          </div>
-          <p className="text-sm sm:text-base text-[#F3EDE2] flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#D4AF37] shrink-0" />
-            <span className="capitalize">{formatCostaRicaDate(eventDate)}</span>
-          </p>
+    <div className="rounded-3xl glass-panel-gold text-[#F4F6F5] p-5 h-full flex flex-col justify-between gap-4">
+      <div className="space-y-1.5">
+        <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest font-bold text-[#D4AF37]">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Cuenta regresiva · Costa Rica</span>
         </div>
-
-        {countdown.isPast ? (
-          <div className="px-4 py-2.5 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-center">
-            <span className="text-sm font-bold text-[#FEF08A]">
-              🎄 ¡Feliz intercambio familiar! La fecha del evento ha llegado.
-            </span>
-          </div>
-        ) : (
-          <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-            {[
-              { label: 'Días', value: countdown.days },
-              { label: 'Horas', value: countdown.hours },
-              { label: 'Min', value: countdown.minutes },
-              { label: 'Seg', value: countdown.seconds },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="bg-black/25 border border-[#D4AF37]/30 rounded-xl px-2.5 py-2 min-w-[60px]"
-              >
-                <div className="text-lg sm:text-2xl font-extrabold text-[#D4AF37] tabular-nums leading-none">
-                  {String(item.value).padStart(2, '0')}
-                </div>
-                <div className="text-[10px] sm:text-xs text-[#F3EDE2]/80 uppercase tracking-wider mt-1">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-2">
+          <Calendar className="w-4 h-4 text-[#D4AF37] shrink-0" />
+          <span className="capitalize">{formatCostaRicaDate(eventDate)}</span>
+        </p>
       </div>
+
+      {countdown.isPast ? (
+        <div className="px-4 py-3 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-center">
+          <span className="text-xs sm:text-sm font-bold text-[#F3D98B]">
+            ✨ ¡La fecha del intercambio ha llegado!
+          </span>
+        </div>
+      ) : (
+        <div className="grid grid-cols-4 gap-2 text-center">
+          {[
+            { label: 'Días', value: countdown.days },
+            { label: 'Horas', value: countdown.hours },
+            { label: 'Min', value: countdown.minutes },
+            { label: 'Seg', value: countdown.seconds },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="bg-black/35 backdrop-blur-md border border-white/10 rounded-2xl px-2 py-2.5"
+            >
+              <div className="text-lg sm:text-2xl font-extrabold text-[#F3D98B] tabular-nums leading-none">
+                {String(item.value).padStart(2, '0')}
+              </div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-wider mt-1">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
