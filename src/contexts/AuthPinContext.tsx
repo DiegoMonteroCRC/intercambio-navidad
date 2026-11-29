@@ -11,6 +11,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { AuthenticatedSession, FamilyEvent, PinAuthResponse } from '../types/database';
 import { relationalStore } from '../services/relationalStore';
 import { setInMemorySessionToken } from '../lib/supabase';
+import { resetRouteToBase } from '../utils/urlRouting';
 
 const TAB_SESSION_KEY = 'navidad_familiar_tab_session_v1';
 const TAB_ACTIVE_EVENT_KEY = 'navidad_familiar_tab_event_v1';
@@ -169,6 +170,7 @@ export const AuthPinProvider: React.FC<{ children: React.ReactNode }> = ({ child
       relationalStore.logoutSession(session.sessionToken);
     }
     setSession(null);
+    resetRouteToBase();
     try {
       window.sessionStorage.removeItem(TAB_SESSION_KEY);
     } catch {

@@ -22,30 +22,31 @@ import {
 } from '../pages/ParticipantDashboardView';
 import { AdminDashboardView } from '../pages/AdminDashboardView';
 import { EventCountdownBanner } from '../components/common/EventCountdownBanner';
+import { getCurrentRouteKey, navigateToRoute } from '../utils/urlRouting';
 
 const TAB_UI_STATE_KEY = 'navidad_familiar_ui_tab_v1';
 const ADMIN_MODE_STATE_KEY = 'navidad_familiar_ui_admin_mode_v1';
+const VALID_TABS: ParticipantTab[] = [
+  'overview',
+  'my-wishlist',
+  'my-recipient',
+  'family-lists',
+  'my-security',
+];
 
 export const AuthenticatedShell: React.FC = () => {
   const { session, activeEvent, logout } = useAuthPin();
 
   const [activeTab, setActiveTabState] = useState<ParticipantTab>(() => {
+    // 1. Prioridad: la pantalla indicada en la URL (ej. /listadeseos)
+    const routeKey = getCurrentRouteKey();
+    if (routeKey && routeKey !== 'admin') return routeKey;
+    // 2. Respaldo: última pestaña usada en esta sesión del navegador
     try {
       const saved = window.sessionStorage.getItem(
         TAB_UI_STATE_KEY
       ) as ParticipantTab | null;
-      if (
-        saved &&
-        [
-          'overview',
-          'my-wishlist',
-          'my-recipient',
-          'family-lists',
-          'my-security',
-        ].includes(saved)
-      ) {
-        return saved;
-      }
+      if (saved && VALID_TABS.includes(saved)) return saved;
     } catch {
       // Ignorar
     }
@@ -53,6 +54,9 @@ export const AuthenticatedShell: React.FC = () => {
   });
 
   const [isAdminPanelMode, setIsAdminPanelModeState] = useState<boolean>(() => {
+    const routeKey = getCurrentRouteKey();
+    if (routeKey === 'admin') return true;
+    if (routeKey) return false;
     try {
       return window.sessionStorage.getItem(ADMIN_MODE_STATE_KEY) === 'true';
     } catch {
@@ -60,32 +64,63 @@ export const AuthenticatedShell: React.FC = () => {
     }
   });
 
-  const setActiveTab = (tab: ParticipantTab) => {
-    setActiveTabState(tab);
+  const persistUiState = (tab: ParticipantTab, adminMode: boolean) => {
     try {
       window.sessionStorage.setItem(TAB_UI_STATE_KEY, tab);
+      window.sessionStorage.setItem(ADMIN_MODE_STATE_KEY, String(adminMode));
     } catch {
       // Ignorar
     }
   };
 
-  const setIsAdminPanelMode = (val: boolean | ((prev: boolean) => boolean)) => {
-    setIsAdminPanelModeState((prev) => {
-      const next = typeof val === 'function' ? val(prev) : val;
-      try {
-        window.sessionStorage.setItem(ADMIN_MODE_STATE_KEY, String(next));
-      } catch {
-        // Ignorar
-      }
-      return next;
-    });
+  const setActiveTab = (tab: ParticipantTab) => {
+    setActiveTabState(tab);
+    setIsAdminPanelModeState(false);
+    persistUiState(tab, false);
+    navigateToRoute(tab);
   };
+
+  const setIsAdminPanelMode = (val: boolean | ((prev: boolean) => boolean)) => {
+    const next = typeof val === 'function' ? val(isAdminPanelMode) : val;
+    setIsAdminPanelModeState(next);
+    persistUiState(activeTab, next);
+    navigateToRoute(next ? 'admin' : activeTab);
+  };
+
+  // Al entrar: dejar la URL acorde con la pantalla visible
+  useEffect(() => {
+    const showAdmin = isAdminPanelMode && session?.role === 'admin';
+    navigateToRoute(showAdmin ? 'admin' : activeTab, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Botones Atrás / Adelante del navegador o del celular
+  useEffect(() => {
+    const onPopState = () => {
+      const routeKey = getCurrentRouteKey() ?? 'overview';
+      if (routeKey === 'admin') {
+        if (session?.role === 'admin') {
+          setIsAdminPanelModeState(true);
+        } else {
+          navigateToRoute('overview', true);
+          setIsAdminPanelModeState(false);
+          setActiveTabState('overview');
+        }
+        return;
+      }
+      setIsAdminPanelModeState(false);
+      setActiveTabState(routeKey);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [session?.role]);
 
   useEffect(() => {
     if (session?.role !== 'admin' && isAdminPanelMode) {
-      setIsAdminPanelMode(false);
+      setIsAdminPanelModeState(false);
+      navigateToRoute(activeTab, true);
     }
-  }, [isAdminPanelMode, session?.role]);
+  }, [activeTab, isAdminPanelMode, session?.role]);
 
   if (!session || !activeEvent) return null;
 
