@@ -1,0 +1,32 @@
+// =============================================================================
+// APLICACIÓN PRINCIPAL — NAVIDAD FAMILIAR
+// =============================================================================
+
+import React from 'react';
+import { AuthPinProvider, useAuthPin } from './contexts/AuthPinContext';
+import { ToastProvider } from './contexts/ToastContext';
+import { FestiveDecorations } from './components/common/FestiveDecorations';
+import { WelcomeAccessPage } from './pages/WelcomeAccessPage';
+import { AuthenticatedShell } from './layouts/AuthenticatedShell';
+
+const AppContent: React.FC = () => {
+  const { session } = useAuthPin();
+  return (
+    <div className="min-h-screen flex flex-col relative">
+      <FestiveDecorations showSnow />
+      {session ? <AuthenticatedShell /> : <WelcomeAccessPage />}
+    </div>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <ToastProvider>
+      <AuthPinProvider>
+        <AppContent />
+      </AuthPinProvider>
+    </ToastProvider>
+  );
+};
+
+export default App;

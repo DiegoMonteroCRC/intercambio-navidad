@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pine-dark: #0F2D1E;
+    --pine-medium: #173D2B;
+    --christmas-red: #9E1B1E;
+    --christmas-red-bright: #C41E24;
+    --warm-gold: #D4AF37;
+    --warm-cream: #FBF8F3;
+    --soft-cream: #F3EDE2;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FBF8F3;
+    color: #1A2E22;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-serif-festive {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) translateX(25px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shakePin {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-7px); }
+  80% { transform: translateX(7px); }
+}
+
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-shake-pin {
+  animation: shakePin 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
