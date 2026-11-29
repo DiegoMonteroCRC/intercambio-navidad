@@ -180,31 +180,31 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
   const keypadNumbers = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
   return (
-    <div className="w-full max-w-sm mx-auto">
-      <div className="rounded-[2.25rem] bg-gradient-to-b from-[#0F2D1E] via-[#133826] to-[#0B2216] text-[#FBF8F3] p-6 sm:p-7 border-2 border-[#D4AF37]/45 shadow-2xl relative overflow-hidden">
+    <div className="w-full max-w-sm mx-auto px-1">
+      <div className="rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#0F2D1E] via-[#133826] to-[#0B2216] text-[#FBF8F3] p-4 sm:p-7 border-2 border-[#D4AF37]/45 shadow-2xl relative overflow-hidden">
         {/* Barra superior estilo smartphone */}
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-5">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3EDE2]/80 hover:text-[#D4AF37] transition-colors py-1.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#F3EDE2]/80 hover:text-[#D4AF37] transition-colors py-1.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Cambiar persona</span>
           </button>
 
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30">
+          <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30 shrink-0">
             <ShieldCheck className="w-3.5 h-3.5" />
             PIN Seguro
           </span>
         </div>
 
         {/* Identidad del participante seleccionado */}
-        <div className="text-center space-y-1.5">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FBF8F3]/10 border-2 border-[#D4AF37]/60 flex items-center justify-center text-3xl shadow-inner">
+        <div className="text-center space-y-1">
+          <div className="w-13 h-13 sm:w-16 sm:h-16 mx-auto rounded-2xl bg-[#FBF8F3]/10 border-2 border-[#D4AF37]/60 flex items-center justify-center text-2xl sm:text-3xl shadow-inner">
             {member.avatar_emoji}
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight px-2 break-words">
             {member.display_name}
           </h2>
           <p className="text-xs text-[#D4AF37] font-medium truncate px-2">
@@ -213,16 +213,16 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
         </div>
 
         {/* Instrucción dinámica según el paso */}
-        <div className="mt-4 text-center">
+        <div className="mt-3 text-center">
           {step === 'create' && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9E1B1E]/40 border border-[#FCA5A5]/30 text-xs font-semibold text-[#FECACA]">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9E1B1E]/40 border border-[#FCA5A5]/30 text-[11px] sm:text-xs font-semibold text-[#FECACA]">
+              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
               <span>Primer acceso: Crea tu PIN de 6 dígitos</span>
             </div>
           )}
           {step === 'confirm' && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/50 text-xs font-semibold text-[#FEF08A]">
-              <KeyRound className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/50 text-[11px] sm:text-xs font-semibold text-[#FEF08A]">
+              <KeyRound className="w-3.5 h-3.5 shrink-0" />
               <span>Paso 2 de 2: Confirma tu PIN de 6 dígitos</span>
             </div>
           )}
@@ -236,7 +236,7 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
         {/* Indicadores de los 6 dígitos ingresados */}
         <div
           key={shakeTrigger}
-          className={`my-6 flex items-center justify-center gap-3.5 ${
+          className={`my-4 sm:my-6 flex items-center justify-center gap-3 sm:gap-3.5 ${
             shakeTrigger > 0 ? 'animate-shake-pin' : ''
           }`}
           aria-label={`Dígitos ingresados: ${digits.length} de 6`}
@@ -246,7 +246,7 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
             return (
               <div
                 key={idx}
-                className={`w-4 h-4 rounded-full transition-all duration-200 ${
+                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full transition-all duration-200 ${
                   isFilled
                     ? 'bg-[#D4AF37] scale-115 shadow-[0_0_12px_#D4AF37]'
                     : 'bg-white/15 border border-white/35'
@@ -288,14 +288,14 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
         ) : null}
 
         {/* Teclado numérico táctil 0-9 */}
-        <div className="grid grid-cols-3 gap-3 select-none">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 select-none">
           {keypadNumbers.map((num) => (
             <button
               key={num}
               type="button"
               disabled={isSubmitting || lockoutSeconds > 0}
               onClick={() => handleDigitPress(num)}
-              className="h-14 sm:h-15 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 active:bg-[#D4AF37] active:text-[#0F2D1E] border border-white/15 text-xl font-bold text-white transition-all flex items-center justify-center shadow-sm disabled:opacity-40 cursor-pointer"
+              className="h-12 sm:h-15 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 active:bg-[#D4AF37] active:text-[#0F2D1E] border border-white/15 text-lg sm:text-xl font-bold text-white transition-all flex items-center justify-center shadow-sm disabled:opacity-40 cursor-pointer"
             >
               {num}
             </button>
@@ -307,10 +307,10 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
             disabled={isSubmitting || lockoutSeconds > 0 || digits.length === 0}
             onClick={handleBackspace}
             aria-label="Borrar último dígito"
-            className="h-14 sm:h-15 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-white transition-all flex flex-col items-center justify-center disabled:opacity-30 cursor-pointer"
+            className="h-12 sm:h-15 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 border border-white/10 text-white transition-all flex flex-col items-center justify-center disabled:opacity-30 cursor-pointer"
           >
-            <Delete className="w-5 h-5 text-[#FCA5A5]" />
-            <span className="text-[10px] font-semibold uppercase tracking-wider mt-0.5 text-white/75">
+            <Delete className="w-4 h-4 sm:w-5 sm:h-5 text-[#FCA5A5]" />
+            <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider mt-0.5 text-white/75">
               Borrar
             </span>
           </button>
@@ -320,7 +320,7 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
             type="button"
             disabled={isSubmitting || lockoutSeconds > 0}
             onClick={() => handleDigitPress('0')}
-            className="h-14 sm:h-15 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 active:bg-[#D4AF37] active:text-[#0F2D1E] border border-white/15 text-xl font-bold text-white transition-all flex items-center justify-center shadow-sm disabled:opacity-40 cursor-pointer"
+            className="h-12 sm:h-15 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 active:bg-[#D4AF37] active:text-[#0F2D1E] border border-white/15 text-lg sm:text-xl font-bold text-white transition-all flex items-center justify-center shadow-sm disabled:opacity-40 cursor-pointer"
           >
             0
           </button>
@@ -331,10 +331,10 @@ export const SmartphonePinPad: React.FC<SmartphonePinPadProps> = ({
             disabled={isSubmitting || lockoutSeconds > 0 || digits.length !== 6}
             onClick={() => void handleConfirmAction()}
             aria-label="Confirmar PIN"
-            className="h-14 sm:h-15 rounded-2xl bg-[#D4AF37] hover:bg-[#E5C148] active:scale-95 text-[#0F2D1E] font-extrabold transition-all flex flex-col items-center justify-center shadow-lg shadow-[#D4AF37]/25 disabled:opacity-30 disabled:bg-white/10 disabled:text-white/40 cursor-pointer"
+            className="h-12 sm:h-15 rounded-2xl bg-[#D4AF37] hover:bg-[#E5C148] active:scale-95 text-[#0F2D1E] font-extrabold transition-all flex flex-col items-center justify-center shadow-lg shadow-[#D4AF37]/25 disabled:opacity-30 disabled:bg-white/10 disabled:text-white/40 cursor-pointer"
           >
-            <Check className="w-5 h-5 stroke-[2.5]" />
-            <span className="text-[10px] font-extrabold uppercase tracking-wider mt-0.5">
+            <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+            <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider mt-0.5">
               {step === 'create' ? 'Siguiente' : 'Entrar'}
             </span>
           </button>

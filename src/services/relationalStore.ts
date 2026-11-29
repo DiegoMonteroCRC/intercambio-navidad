@@ -1123,6 +1123,18 @@ class RelationalStore {
     setInMemorySessionToken(null, null);
   }
 
+  public restoreInMemorySession(session: AuthenticatedSession): void {
+    const expiresAtMs = new Date(session.expiresAt).getTime();
+    if (expiresAtMs > Date.now()) {
+      activeMemorySessions.set(session.sessionToken, {
+        sessionToken: session.sessionToken,
+        eventId: session.eventId,
+        memberId: session.memberId,
+        expiresAtMs,
+      });
+    }
+  }
+
   private issueInMemorySession(member: EventMember): AuthenticatedSession {
     const sessionToken = generateSecureTokenHex(32);
     const expiresAtMs = Date.now() + 12 * 60 * 60 * 1000;

@@ -61,16 +61,46 @@ const STATUS_BADGE: Record<
   },
 };
 
+const WELCOME_SELECTED_EVENT_ID_KEY = 'navidad_familiar_welcome_event_id_v1';
+const WELCOME_SELECTED_MEMBER_ID_KEY = 'navidad_familiar_welcome_member_id_v1';
+
 export const WelcomeAccessPage: React.FC = () => {
   const { setupPinFirstTime, unlockWithPin } = useAuthPin();
   const { notify } = useToast();
 
   const [events, setEvents] = useState<FamilyEvent[]>([]);
-  const [selectedEvent, setSelectedEvent] = useState<FamilyEvent | null>(null);
+  const [selectedEvent, setSelectedEventState] = useState<FamilyEvent | null>(null);
   const [roster, setRoster] = useState<PublicRosterMember[]>([]);
-  const [selectedMember, setSelectedMember] =
+  const [selectedMember, setSelectedMemberState] =
     useState<PublicRosterMember | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  const setSelectedEvent = useCallback((ev: FamilyEvent | null) => {
+    setSelectedEventState(ev);
+    try {
+      if (ev) {
+        window.sessionStorage.setItem(WELCOME_SELECTED_EVENT_ID_KEY, ev.id);
+      } else {
+        window.sessionStorage.removeItem(WELCOME_SELECTED_EVENT_ID_KEY);
+        window.sessionStorage.removeItem(WELCOME_SELECTED_MEMBER_ID_KEY);
+      }
+    } catch {
+      // Ignorar
+    }
+  }, []);
+
+  const setSelectedMember = useCallback((mem: PublicRosterMember | null) => {
+    setSelectedMemberState(mem);
+    try {
+      if (mem) {
+        window.sessionStorage.setItem(WELCOME_SELECTED_MEMBER_ID_KEY, mem.member_id);
+      } else {
+        window.sessionStorage.removeItem(WELCOME_SELECTED_MEMBER_ID_KEY);
+      }
+    } catch {
+      // Ignorar
+    }
+  }, []);
 
   // Modal para crear un nuevo evento desde la pantalla inicial
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
@@ -95,6 +125,30 @@ export const WelcomeAccessPage: React.FC = () => {
     try {
       const list = await relationalStore.listEvents();
       setEvents(list);
+
+      // Si el usuario dio Refresh (F5) mientras veía un evento o teclado PIN, restaurar dónde estaba
+      try {
+        const savedEventId = window.sessionStorage.getItem(WELCOME_SELECTED_EVENT_ID_KEY);
+        if (savedEventId) {
+          const foundEvent = list.find((e) => e.id === savedEventId);
+          if (foundEvent) {
+            setSelectedEventState(foundEvent);
+            const members = await relationalStore.getPublicEventRoster(foundEvent.id);
+            setRoster(members);
+            const savedMemberId = window.sessionStorage.getItem(
+              WELCOME_SELECTED_MEMBER_ID_KEY
+            );
+            if (savedMemberId) {
+              const foundMember = members.find((m) => m.member_id === savedMemberId);
+              if (foundMember) {
+                setSelectedMemberState(foundMember);
+              }
+            }
+          }
+        }
+      } catch {
+        // Ignorar
+      }
     } finally {
       setIsLoading(false);
     }
@@ -152,61 +206,60 @@ export const WelcomeAccessPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#FBF8F3] text-[#1A2E22]">
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden flex flex-col justify-between bg-[#FBF8F3] text-[#1A2E22]">
       {/* Encabezado de Identidad Visual Navidad Familiar */}
       <header className="relative bg-gradient-to-b from-[#0F2D1E] via-[#143826] to-[#0F2D1E] text-[#FBF8F3] border-b-2 border-[#D4AF37]/45 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 relative z-10">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#9E1B1E] border-2 border-[#D4AF37] flex items-center justify-center shadow-lg shrink-0">
-                <Gift className="w-7 h-7 text-[#FEF08A]" />
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-9 relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#9E1B1E] border-2 border-[#D4AF37] flex items-center justify-center shadow-lg shrink-0">
+                <Gift className="w-6 h-6 sm:w-7 sm:h-7 text-[#FEF08A]" />
               </div>
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Plataforma Privada Familiar · Costa Rica</span>
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">Plataforma Familiar · Costa Rica</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                   Navidad Familiar
                 </h1>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 self-start sm:self-center">
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
               <button
                 type="button"
                 onClick={() => setShowCloudModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/35 text-xs font-semibold text-[#F3EDE2] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#D4AF37]/35 text-[11px] sm:text-xs font-semibold text-[#F3EDE2] transition-colors cursor-pointer"
               >
-                <Cloud className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Cloud className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                 <span>
                   {cloudCfg.isConfigured
-                    ? 'Supabase Cloud Conectado'
-                    : 'Base de Datos & Nube'}
+                    ? 'Nube Conectada'
+                    : 'Base de Datos'}
                 </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowCreateEventModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C148] text-[#0F2D1E] text-xs font-extrabold shadow-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C148] text-[#0F2D1E] text-[11px] sm:text-xs font-extrabold shadow-md transition-colors cursor-pointer"
               >
-                <PlusCircle className="w-4 h-4" />
+                <PlusCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Nuevo Evento</span>
               </button>
             </div>
           </div>
 
-          <p className="mt-3 text-sm text-[#F3EDE2]/85 max-w-2xl leading-relaxed">
+          <p className="mt-2.5 text-xs sm:text-sm text-[#F3EDE2]/85 max-w-2xl leading-relaxed">
             Selecciona el evento familiar, toca tu nombre y desbloquea tu panel
-            personal con tu <strong>PIN de 6 dígitos</strong> — sin correos ni
-            contraseñas complicadas.
+            personal con tu <strong>PIN de 6 dígitos</strong>.
           </p>
         </div>
       </header>
 
       {/* Contenido Principal: Paso 1 (Eventos) -> Paso 2 (Participantes) -> Paso 3 (Teclado PIN) */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
         {/* PASO 3: TECLADO NUMÉRICO TIPO SMARTPHONE */}
         {selectedEvent && selectedMember ? (
           <div className="py-2">
@@ -536,12 +589,12 @@ export const WelcomeAccessPage: React.FC = () => {
                     Presupuesto recomendado (₡ CRC) *
                   </label>
                   <input
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     required
-                    min={0}
-                    step={500}
                     value={newEventBudget}
-                    onChange={(e) => setNewEventBudget(e.target.value)}
+                    onChange={(e) => setNewEventBudget(e.target.value.replace(/[^\d]/g, ''))}
+                    placeholder="Ej: 15000 o cualquier monto"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm"
                   />
                 </div>

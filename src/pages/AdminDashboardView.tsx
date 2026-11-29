@@ -768,12 +768,12 @@ export const AdminDashboardView: React.FC = () => {
                 Presupuesto Recomendado (₡ Colones) *
               </label>
               <input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 required
-                min={0}
-                step={500}
                 value={evBudget}
-                onChange={(e) => setEvBudget(e.target.value)}
+                onChange={(e) => setEvBudget(e.target.value.replace(/[^\d]/g, ''))}
+                placeholder="Ej: 20000 o cualquier monto"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] border border-gray-300 text-sm"
               />
             </div>

@@ -1,10 +1,10 @@
 // =============================================================================
 // LAYOUT RESPONSIVE MOBILE-FIRST (SECCIÓN 13.1)
-// - En teléfonos: Barra superior compacta + Barra de navegación inferior táctil.
-// - En tablets y escritorio: Sidebar lateral elegante + encabezado con cambio de evento.
+// - Conserva la pestaña activa y el modo Admin al dar Refresh (F5 / pull-to-refresh).
+// - Optimizado para pantallas móviles desde 320px sin cortes ni desbordes.
 // =============================================================================
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Gift,
   HeartHandshake,
@@ -23,10 +23,69 @@ import {
 import { AdminDashboardView } from '../pages/AdminDashboardView';
 import { EventCountdownBanner } from '../components/common/EventCountdownBanner';
 
+const TAB_UI_STATE_KEY = 'navidad_familiar_ui_tab_v1';
+const ADMIN_MODE_STATE_KEY = 'navidad_familiar_ui_admin_mode_v1';
+
 export const AuthenticatedShell: React.FC = () => {
   const { session, activeEvent, logout } = useAuthPin();
-  const [activeTab, setActiveTab] = useState<ParticipantTab>('overview');
-  const [isAdminPanelMode, setIsAdminPanelMode] = useState(false);
+
+  const [activeTab, setActiveTabState] = useState<ParticipantTab>(() => {
+    try {
+      const saved = window.sessionStorage.getItem(
+        TAB_UI_STATE_KEY
+      ) as ParticipantTab | null;
+      if (
+        saved &&
+        [
+          'overview',
+          'my-wishlist',
+          'my-recipient',
+          'family-lists',
+          'my-security',
+        ].includes(saved)
+      ) {
+        return saved;
+      }
+    } catch {
+      // Ignorar
+    }
+    return 'overview';
+  });
+
+  const [isAdminPanelMode, setIsAdminPanelModeState] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem(ADMIN_MODE_STATE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const setActiveTab = (tab: ParticipantTab) => {
+    setActiveTabState(tab);
+    try {
+      window.sessionStorage.setItem(TAB_UI_STATE_KEY, tab);
+    } catch {
+      // Ignorar
+    }
+  };
+
+  const setIsAdminPanelMode = (val: boolean | ((prev: boolean) => boolean)) => {
+    setIsAdminPanelModeState((prev) => {
+      const next = typeof val === 'function' ? val(prev) : val;
+      try {
+        window.sessionStorage.setItem(ADMIN_MODE_STATE_KEY, String(next));
+      } catch {
+        // Ignorar
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (session?.role !== 'admin' && isAdminPanelMode) {
+      setIsAdminPanelMode(false);
+    }
+  }, [isAdminPanelMode, session?.role]);
 
   if (!session || !activeEvent) return null;
 
@@ -69,28 +128,26 @@ export const AuthenticatedShell: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF8F3] text-[#1A2E22] pb-20 lg:pb-6">
-      {/* Encabezado Superior */}
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden flex flex-col bg-[#FBF8F3] text-[#1A2E22] pb-24 lg:pb-8">
+      {/* Encabezado Superior Responsive sin cortes en móvil */}
       <header className="sticky top-0 z-30 bg-[#0F2D1E]/95 backdrop-blur-md text-[#FBF8F3] border-b border-[#D4AF37]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#9E1B1E] border border-[#D4AF37] flex items-center justify-center text-lg shrink-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-14 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#9E1B1E] border border-[#D4AF37] flex items-center justify-center text-base sm:text-lg shrink-0">
               🎄
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-base sm:text-lg text-white truncate">
-                  {activeEvent.name}
-                </span>
-              </div>
-              <p className="text-[11px] text-[#D4AF37] truncate">
-                Sesión activa: {session.avatarEmoji} {session.displayName} (
-                {session.role === 'admin' ? 'Administrador' : 'Participante'})
+            <div className="min-w-0 flex-1">
+              <p className="font-bold text-sm sm:text-lg text-white truncate leading-tight">
+                {activeEvent.name}
+              </p>
+              <p className="text-[11px] text-[#D4AF37] truncate leading-tight mt-0.5">
+                {session.avatarEmoji} {session.displayName} ·{' '}
+                {session.role === 'admin' ? 'Admin' : 'Participante'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div className="hidden md:block">
               <EventCountdownBanner
                 eventName={activeEvent.name}
@@ -104,17 +161,15 @@ export const AuthenticatedShell: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsAdminPanelMode((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-colors cursor-pointer ${
                   isAdminPanelMode
                     ? 'bg-[#D4AF37] text-[#0F2D1E]'
                     : 'bg-white/10 hover:bg-white/20 text-[#FEF08A] border border-[#D4AF37]/40'
                 }`}
               >
-                <Shield className="w-4 h-4" />
-                <span>
-                  {isAdminPanelMode
-                    ? 'Ver Mi Panel Participante'
-                    : 'Panel Admin'}
+                <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="hidden xs:inline sm:inline">
+                  {isAdminPanelMode ? 'Mi Panel' : 'Admin'}
                 </span>
               </button>
             )}
@@ -122,10 +177,10 @@ export const AuthenticatedShell: React.FC = () => {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#9E1B1E] hover:bg-[#7F1215] text-white text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-[#9E1B1E] hover:bg-[#7F1215] text-white text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
               title="Bloquear y cerrar sesión"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span className="hidden sm:inline">Bloquear PIN</span>
             </button>
           </div>
@@ -133,8 +188,8 @@ export const AuthenticatedShell: React.FC = () => {
       </header>
 
       {/* Contenedor Principal con Sidebar en Escritorio */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
-        {/* Sidebar de Escritorio (Oculto en teléfonos donde se usa BottomNav) */}
+      <div className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col lg:flex-row gap-5">
+        {/* Sidebar de Escritorio */}
         <aside className="hidden lg:flex lg:w-64 shrink-0 flex-col gap-3">
           <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-4 space-y-1.5 shadow-2xs">
             <div className="px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
@@ -191,14 +246,14 @@ export const AuthenticatedShell: React.FC = () => {
               <span>Sesión Protegida</span>
             </div>
             <p className="text-[11px] text-white/80 leading-relaxed">
-              Tu PIN y sesión no se almacenan en texto plano. Al tocar
-              &ldquo;Bloquear PIN&rdquo; se revoca el acceso de inmediato.
+              Puedes recargar la página sin perder tu vista actual. Al tocar
+              &ldquo;Bloquear PIN&rdquo; se cierra tu sesión de inmediato.
             </p>
           </div>
         </aside>
 
         {/* Área de Contenido Dinámico */}
-        <main className="flex-1 min-w-0">
+        <main className="flex-1 min-w-0 max-w-full">
           {isAdminPanelMode && session.role === 'admin' ? (
             <AdminDashboardView />
           ) : (
@@ -213,9 +268,13 @@ export const AuthenticatedShell: React.FC = () => {
       {/* Barra de Navegación Táctil Inferior (Mobile-First en Smartphones y Tablets) */}
       <nav
         aria-label="Navegación móvil"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F2D1E] border-t border-[#D4AF37]/40 px-2 py-1.5"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F2D1E] border-t border-[#D4AF37]/40 px-1.5 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
       >
-        <div className="grid grid-cols-5 gap-1 max-w-md mx-auto">
+        <div
+          className={`grid ${
+            session.role === 'admin' ? 'grid-cols-6' : 'grid-cols-5'
+          } gap-1 max-w-lg mx-auto`}
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             const isCurrent = !isAdminPanelMode && activeTab === item.id;
@@ -227,19 +286,36 @@ export const AuthenticatedShell: React.FC = () => {
                   setIsAdminPanelMode(false);
                   setActiveTab(item.id);
                 }}
-                className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors cursor-pointer ${
+                className={`flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-colors cursor-pointer min-w-0 ${
                   isCurrent
                     ? 'bg-[#D4AF37] text-[#0F2D1E] font-extrabold'
                     : 'text-[#F3EDE2]/80 hover:text-white'
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                <span className="text-[10px] mt-0.5 truncate">
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="text-[10px] mt-0.5 truncate w-full text-center">
                   {item.shortLabel}
                 </span>
               </button>
             );
           })}
+
+          {session.role === 'admin' && (
+            <button
+              type="button"
+              onClick={() => setIsAdminPanelMode(true)}
+              className={`flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-colors cursor-pointer min-w-0 ${
+                isAdminPanelMode
+                  ? 'bg-[#9E1B1E] text-white font-extrabold border border-[#D4AF37]'
+                  : 'text-[#FEF08A] hover:text-white'
+              }`}
+            >
+              <Shield className="w-4 h-4 shrink-0" />
+              <span className="text-[10px] mt-0.5 truncate w-full text-center">
+                Admin
+              </span>
+            </button>
+          )}
         </div>
       </nav>
     </div>

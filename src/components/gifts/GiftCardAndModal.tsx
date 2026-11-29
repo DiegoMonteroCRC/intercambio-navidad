@@ -395,13 +395,12 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
                 Precio aproximado en Colones (₡) *
               </label>
               <input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 required
-                min={100}
-                step={50}
                 value={priceStr}
-                onChange={(e) => setPriceStr(e.target.value)}
-                placeholder="Ej: 22500"
+                onChange={(e) => setPriceStr(e.target.value.replace(/[^\d]/g, ''))}
+                placeholder="Ej: 18500 o cualquier monto"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0F2D1E]"
               />
               {isOverBudget && (

@@ -197,7 +197,7 @@ RETURNS UUID
 LANGUAGE plpgsql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_raw_token TEXT;
@@ -235,7 +235,7 @@ RETURNS BOOLEAN
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
     SELECT EXISTS (
         SELECT 1
@@ -253,7 +253,7 @@ RETURNS BOOLEAN
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
     SELECT EXISTS (
         SELECT 1
@@ -270,7 +270,7 @@ RETURNS BOOLEAN
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
     SELECT
         (public.app_current_session_member_id() = p_owner_member_id)
@@ -405,7 +405,7 @@ RETURNS TABLE (
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
     SELECT
         em.id AS member_id,
@@ -434,7 +434,7 @@ CREATE OR REPLACE FUNCTION public.app_setup_initial_pin(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_member public.event_members%ROWTYPE;
@@ -509,7 +509,7 @@ CREATE OR REPLACE FUNCTION public.app_verify_pin_login(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_member public.event_members%ROWTYPE;
@@ -606,7 +606,7 @@ CREATE OR REPLACE FUNCTION public.app_change_own_pin(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_member_id UUID;
@@ -659,7 +659,7 @@ CREATE OR REPLACE FUNCTION public.app_admin_reset_member_pin(
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_admin_id UUID;
@@ -726,7 +726,7 @@ CREATE OR REPLACE FUNCTION public.app_commit_draw_session(
 RETURNS public.draw_sessions
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_admin_id UUID;
@@ -794,7 +794,7 @@ CREATE OR REPLACE FUNCTION public.app_reset_active_draw(
 RETURNS public.draw_sessions
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_admin_id UUID;
@@ -842,7 +842,7 @@ CREATE OR REPLACE FUNCTION public.app_mark_assignment_revealed(p_assignment_id U
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 BEGIN
     UPDATE public.draw_assignments
@@ -871,7 +871,7 @@ CREATE OR REPLACE FUNCTION public.app_create_family_event(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
     v_event public.events%ROWTYPE;
