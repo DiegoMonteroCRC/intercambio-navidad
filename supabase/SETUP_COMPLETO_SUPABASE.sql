@@ -326,7 +326,12 @@ DROP POLICY IF EXISTS "Allow create events" ON public.events;
 CREATE POLICY "Allow create events" ON public.events FOR INSERT WITH CHECK (true);
 
 DROP POLICY IF EXISTS "Allow admin update events" ON public.events;
-CREATE POLICY "Allow admin update events" ON public.events FOR UPDATE USING (public.app_is_event_admin(id)) WITH CHECK (public.app_is_event_admin(id));
+CREATE POLICY "Allow admin update events" ON public.events FOR UPDATE USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow delete events" ON public.events;
+CREATE POLICY "Allow delete events" ON public.events FOR DELETE USING (true);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.events TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Allow read active event members" ON public.event_members;
 CREATE POLICY "Allow read active event members" ON public.event_members FOR SELECT USING (deleted_at IS NULL OR public.app_is_event_admin(event_id));

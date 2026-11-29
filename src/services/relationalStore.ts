@@ -632,6 +632,43 @@ class RelationalStore {
     return updated;
   }
 
+  public async deleteEvent(
+    sessionToken: string | null,
+    eventId: string
+  ): Promise<void> {
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const now = new Date().toISOString();
+      // Intentar eliminación directa o marcado como deleted_at
+      const { error: delError } = await supabase
+        .from('events')
+        .delete()
+        .eq('id', eventId);
+
+      if (delError) {
+        const { error: softErr } = await supabase
+          .from('events')
+          .update({ deleted_at: now, updated_at: now })
+          .eq('id', eventId);
+
+        if (softErr) {
+          throw new Error(
+            softErr.message || 'No se pudo eliminar el evento en Supabase.'
+          );
+        }
+      }
+    }
+
+    const db = this.loadDb();
+    db.events = db.events.filter((e) => e.id !== eventId);
+    db.event_members = db.event_members.filter((m) => m.event_id !== eventId);
+    db.gifts = db.gifts.filter((g) => g.event_id !== eventId);
+    db.draw_exclusions = db.draw_exclusions.filter((ex) => ex.event_id !== eventId);
+    db.draw_sessions = db.draw_sessions.filter((ds) => ds.event_id !== eventId);
+    db.draw_assignments = db.draw_assignments.filter((da) => da.event_id !== eventId);
+    this.saveDb(db);
+  }
+
   // ---------------------------------------------------------------------------
   // 2. ROSTER PÚBLICO Y AUTENTICACIÓN MEDIANTE PIN DE 6 DÍGITOS
   // ---------------------------------------------------------------------------

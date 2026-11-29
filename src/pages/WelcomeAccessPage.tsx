@@ -20,6 +20,7 @@ import {
   PlusCircle,
   Shield,
   Sparkles,
+  Trash2,
   Users,
 } from 'lucide-react';
 import {
@@ -32,6 +33,7 @@ import { relationalStore } from '../services/relationalStore';
 import { formatCostaRicaDate, formatCRC } from '../utils/formatters';
 import { SmartphonePinPad } from '../components/auth/SmartphonePinPad';
 import { EventCountdownBanner } from '../components/common/EventCountdownBanner';
+import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import { useAuthPin } from '../contexts/AuthPinContext';
 import { useToast } from '../contexts/ToastContext';
 import {
@@ -119,6 +121,10 @@ export const WelcomeAccessPage: React.FC = () => {
   const [cloudCfg, setCloudCfg] = useState(() => getCloudConnectionConfig());
   const [supaUrlInput, setSupaUrlInput] = useState(cloudCfg.supabaseUrl);
   const [supaKeyInput, setSupaKeyInput] = useState(cloudCfg.supabaseAnonKey);
+
+  // Confirmación para eliminar un evento desde la portada
+  const [eventToDelete, setEventToDelete] = useState<FamilyEvent | null>(null);
+  const [isDeletingEvent, setIsDeletingEvent] = useState(false);
 
   const loadEvents = useCallback(async () => {
     setIsLoading(true);
@@ -471,14 +477,24 @@ export const WelcomeAccessPage: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="p-4 bg-[#F3EDE2]/70 border-t border-[#D4AF37]/25">
+                      <div className="p-4 bg-[#F3EDE2]/70 border-t border-[#D4AF37]/25 flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => void handleSelectEvent(ev)}
-                          className="w-full py-3 px-4 rounded-2xl bg-[#0F2D1E] hover:bg-[#9E1B1E] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                          className="flex-1 py-3 px-4 rounded-2xl bg-[#0F2D1E] hover:bg-[#9E1B1E] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                         >
                           <span>Seleccionar este evento</span>
                           <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setEventToDelete(ev)}
+                          title={`Eliminar evento "${ev.name}"`}
+                          aria-label={`Eliminar evento ${ev.name}`}
+                          className="p-3 rounded-2xl bg-white hover:bg-[#FEE2E2] text-[#9E1B1E] border border-[#9E1B1E]/25 transition-colors cursor-pointer shrink-0"
+                        >
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -502,6 +518,40 @@ export const WelcomeAccessPage: React.FC = () => {
           </span>
         </div>
       </footer>
+
+      {/* Diálogo de confirmación para eliminar un evento */}
+      <ConfirmDialog
+        isOpen={Boolean(eventToDelete)}
+        title={`¿Eliminar el evento "${eventToDelete?.name ?? ''}"?`}
+        description="Esta acción eliminará el evento junto con sus participantes, listas de deseos y sorteos asociados. ¿Confirmas que deseas eliminarlo?"
+        confirmLabel="Sí, eliminar evento"
+        variant="danger"
+        isLoading={isDeletingEvent}
+        onCancel={() => setEventToDelete(null)}
+        onConfirm={async () => {
+          if (!eventToDelete) return;
+          setIsDeletingEvent(true);
+          try {
+            await relationalStore.deleteEvent(null, eventToDelete.id);
+            notify({
+              type: 'info',
+              title: 'Evento eliminado',
+              description: `"${eventToDelete.name}" fue eliminado de la plataforma.`,
+            });
+            setEventToDelete(null);
+            await loadEvents();
+          } catch (err) {
+            notify({
+              type: 'error',
+              title: 'No se pudo eliminar el evento',
+              description:
+                err instanceof Error ? err.message : 'Error al eliminar.',
+            });
+          } finally {
+            setIsDeletingEvent(false);
+          }
+        }}
+      />
 
       {/* Modal para Crear un Nuevo Evento Familiar */}
       {showCreateEventModal && (

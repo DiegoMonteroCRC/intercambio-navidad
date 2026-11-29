@@ -92,8 +92,9 @@ const EMOJI_CHOICES = [
 ];
 
 export const AdminDashboardView: React.FC = () => {
-  const { session, activeEvent, refreshActiveEvent } = useAuthPin();
+  const { session, activeEvent, refreshActiveEvent, logout } = useAuthPin();
   const { notify } = useToast();
+  const [showConfirmDeleteEvent, setShowConfirmDeleteEvent] = useState(false);
 
   const [activeSection, setActiveSection] =
     useState<AdminSectionId>('participants');
@@ -806,12 +807,21 @@ export const AdminDashboardView: React.FC = () => {
             />
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
             <button
               type="submit"
               className="px-6 py-2.5 rounded-xl bg-[#0F2D1E] hover:bg-[#173D2B] text-white text-xs font-bold shadow-md cursor-pointer"
             >
               Guardar configuración del evento
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowConfirmDeleteEvent(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#9E1B1E] text-xs font-bold transition-colors cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>Eliminar este evento</span>
             </button>
           </div>
         </form>
@@ -1869,6 +1879,35 @@ export const AdminDashboardView: React.FC = () => {
       )}
 
       {/* MODAL DE CONFIRMACIÓN PREVIA AL SORTEO AUTOMÁTICO (SECCIÓN 8.3) */}
+      <ConfirmDialog
+        isOpen={showConfirmDeleteEvent}
+        title={`¿Eliminar el evento "${activeEvent.name}"?`}
+        description="Se eliminará el evento actual y regresarás a la pantalla principal de selección de eventos."
+        confirmLabel="Sí, eliminar evento"
+        variant="danger"
+        onCancel={() => setShowConfirmDeleteEvent(false)}
+        onConfirm={async () => {
+          try {
+            await relationalStore.deleteEvent(
+              session.sessionToken,
+              activeEvent.id
+            );
+            setShowConfirmDeleteEvent(false);
+            notify({
+              type: 'info',
+              title: 'Evento eliminado correctamente',
+            });
+            logout();
+          } catch (err) {
+            notify({
+              type: 'error',
+              title: 'No se pudo eliminar el evento',
+              description: err instanceof Error ? err.message : 'Error',
+            });
+          }
+        }}
+      />
+
       <ConfirmDialog
         isOpen={showConfirmAutoDrawModal}
         title="Confirmación Final para Realizar el Sorteo"
