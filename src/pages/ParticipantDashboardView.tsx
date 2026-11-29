@@ -32,6 +32,7 @@ import {
   GiftItem,
   GiftPriority,
   MyDrawRecipientView,
+  RecipientGiftChangeAlert,
 } from '../types/database';
 import { useAuthPin } from '../contexts/AuthPinContext';
 import { useToast } from '../contexts/ToastContext';
@@ -39,6 +40,11 @@ import { relationalStore } from '../services/relationalStore';
 import { EventCountdownBanner } from '../components/common/EventCountdownBanner';
 import { GiftCard, GiftFormModal } from '../components/gifts/GiftCardAndModal';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
+import {
+  acknowledgeRecipientWishlistChanges,
+  detectRecipientWishlistChanges,
+  RecipientUpdatesPopupModal,
+} from '../components/draw/RecipientUpdatesPopupModal';
 import { formatCostaRicaDateTime, formatCRC } from '../utils/formatters';
 
 export type ParticipantTab =
@@ -72,6 +78,12 @@ export const ParticipantDashboardView: React.FC<
   const [myRecipientView, setMyRecipientView] =
     useState<MyDrawRecipientView | null>(null);
   const [isRecipientCardRevealed, setIsRecipientCardRevealed] = useState(false);
+
+  // Pop-up de notificación para el Obsequiador cuando su Amigo Secreto asignado agrega/modifica/elimina regalos
+  const [recipientChangeAlerts, setRecipientChangeAlerts] = useState<
+    RecipientGiftChangeAlert[]
+  >([]);
+  const [isRecipientPopupOpen, setIsRecipientPopupOpen] = useState(false);
 
   const [familyLists, setFamilyLists] = useState<
     Array<{
@@ -118,6 +130,22 @@ export const ParticipantDashboardView: React.FC<
       setAllowAllParticipantsView(wishlistData.allowAllParticipantsView);
       setMyRecipientView(recipientData);
       setFamilyLists(visibleLists);
+
+      // Si el usuario tiene una persona asignada (él es el obsequiador), verificar si hay regalos nuevos/modificados/eliminados
+      if (recipientData && activeEvent) {
+        const changes = detectRecipientWishlistChanges({
+          eventId: activeEvent.id,
+          giverMemberId: session.memberId,
+          receiverMemberId: recipientData.recipientMember.id,
+          activeGifts: recipientData.recipientGifts,
+          deletedGifts: recipientData.recipientDeletedGifts ?? [],
+        });
+
+        if (changes.length > 0) {
+          setRecipientChangeAlerts(changes);
+          setIsRecipientPopupOpen(true);
+        }
+      }
     } catch (err) {
       notify({
         type: 'error',
@@ -126,7 +154,7 @@ export const ParticipantDashboardView: React.FC<
           err instanceof Error ? err.message : 'Intenta nuevamente.',
       });
     }
-  }, [notify, session?.sessionToken]);
+  }, [activeEvent, notify, session?.memberId, session?.sessionToken]);
 
   useEffect(() => {
     void loadParticipantData();
@@ -1123,6 +1151,37 @@ export const ParticipantDashboardView: React.FC<
         onCancel={() => setGiftToDelete(null)}
         onConfirm={() => void handleConfirmDeleteGift()}
       />
+
+      {/* Pop-up automático de notificación para el Obsequiador sobre cambios en la lista de su persona asignada */}
+      {myRecipientView && (
+        <RecipientUpdatesPopupModal
+          isOpen={isRecipientPopupOpen}
+          recipientMember={myRecipientView.recipientMember}
+          alerts={recipientChangeAlerts}
+          onDismissOnly={() => {
+            acknowledgeRecipientWishlistChanges({
+              eventId: activeEvent.id,
+              giverMemberId: session.memberId,
+              receiverMemberId: myRecipientView.recipientMember.id,
+              activeGifts: myRecipientView.recipientGifts,
+              deletedGifts: myRecipientView.recipientDeletedGifts ?? [],
+            });
+            setIsRecipientPopupOpen(false);
+          }}
+          onGoToRecipientWishlist={() => {
+            acknowledgeRecipientWishlistChanges({
+              eventId: activeEvent.id,
+              giverMemberId: session.memberId,
+              receiverMemberId: myRecipientView.recipientMember.id,
+              activeGifts: myRecipientView.recipientGifts,
+              deletedGifts: myRecipientView.recipientDeletedGifts ?? [],
+            });
+            setIsRecipientPopupOpen(false);
+            setIsRecipientCardRevealed(true);
+            onChangeTab('my-recipient');
+          }}
+        />
+      )}
     </div>
   );
 };

@@ -2560,8 +2560,7 @@ class RelationalStore {
           .from('gifts')
           .select('*')
           .eq('event_id', meta.eventId)
-          .eq('member_id', assignment.receiver_member_id)
-          .eq('status', 'active'),
+          .eq('member_id', assignment.receiver_member_id),
         supabase
           .from('list_access_settings')
           .select('*')
@@ -2571,11 +2570,14 @@ class RelationalStore {
 
       if (!recipientRes.data) return null;
 
+      const allRecipientGifts = (giftsRes.data as GiftItem[]) || [];
+
       return {
         drawSession: activeDraw as DrawSession,
         assignment: assignment as DrawAssignment,
         recipientMember: recipientRes.data as EventMember,
-        recipientGifts: (giftsRes.data as GiftItem[]) || [],
+        recipientGifts: allRecipientGifts.filter((g) => g.status === 'active'),
+        recipientDeletedGifts: allRecipientGifts.filter((g) => g.status === 'deleted'),
         recipientAllowAllView: Boolean(settingRes.data?.allow_all_participants_view),
       };
     }
@@ -2614,6 +2616,12 @@ class RelationalStore {
         g.member_id === recipientMember.id &&
         g.status === 'active'
     );
+    const recipientDeletedGifts = db.gifts.filter(
+      (g) =>
+        g.event_id === member.event_id &&
+        g.member_id === recipientMember.id &&
+        g.status === 'deleted'
+    );
     const recipientSetting = db.list_access_settings.find(
       (s) => s.member_id === recipientMember.id
     );
@@ -2623,6 +2631,7 @@ class RelationalStore {
       assignment: db.draw_assignments[assignmentIdx],
       recipientMember,
       recipientGifts,
+      recipientDeletedGifts,
       recipientAllowAllView: recipientSetting?.allow_all_participants_view ?? false,
     };
   }

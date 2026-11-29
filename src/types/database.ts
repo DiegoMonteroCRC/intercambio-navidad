@@ -224,7 +224,17 @@ export interface MyDrawRecipientView {
   assignment: DrawAssignment;
   recipientMember: EventMember;
   recipientGifts: GiftItem[];
+  recipientDeletedGifts?: GiftItem[];
   recipientAllowAllView: boolean;
+}
+
+export interface RecipientGiftChangeAlert {
+  id: string;
+  giftId: string;
+  giftName: string;
+  approximatePriceCrc: number;
+  changeType: 'added' | 'modified' | 'deleted';
+  timestamp: string;
 }
 
 export interface EventAdminMetrics {

@@ -346,7 +346,20 @@ DROP POLICY IF EXISTS "Strict RLS read gifts" ON public.gifts;
 CREATE POLICY "Strict RLS read gifts" ON public.gifts FOR SELECT
     USING (
         public.app_can_view_member_list(event_id, member_id)
-        AND (status = 'active' OR member_id = public.app_current_session_member_id() OR public.app_is_event_admin(event_id))
+        AND (
+            status = 'active'
+            OR member_id = public.app_current_session_member_id()
+            OR public.app_is_event_admin(event_id)
+            OR EXISTS (
+                SELECT 1
+                FROM public.draw_assignments da
+                JOIN public.draw_sessions ds ON ds.id = da.draw_session_id
+                WHERE ds.event_id = gifts.event_id
+                  AND ds.status = 'active'
+                  AND da.giver_member_id = public.app_current_session_member_id()
+                  AND da.receiver_member_id = gifts.member_id
+            )
+        )
     );
 
 DROP POLICY IF EXISTS "Owner or admin insert gifts" ON public.gifts;
