@@ -475,12 +475,12 @@ export const ParticipantDashboardView: React.FC<
             </div>
           </div>
 
-          {/* Bento Tile 4: Interruptor de Privacidad de la Lista (Sección 7) */}
+          {/* Bento Tile 4: Interruptor de Privacidad de la Lista */}
           <div className="md:col-span-3 lg:col-span-4 rounded-3xl glass-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
-                  Privacidad (RLS)
+                  Privacidad de Mi Lista
                 </span>
                 {allowAllParticipantsView ? (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">
@@ -510,13 +510,13 @@ export const ParticipantDashboardView: React.FC<
               <p className="text-[11px] text-slate-400 leading-relaxed">
                 {allowAllParticipantsView
                   ? 'ACTIVADO: Todos los participantes pueden consultar tus opciones.'
-                  : 'DESACTIVADO: Solo tú, quien te regala en el sorteo y admins la ven.'}
+                  : 'DESACTIVADO: Solo tú y la persona que te regala en el sorteo la ven.'}
               </p>
             </div>
 
             <div className="pt-2 border-t border-white/10 text-[11px] text-emerald-300/80 flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Protegido por políticas PostgreSQL RLS</span>
+              <span>Solo tú puedes editar o borrar tus regalos</span>
             </div>
           </div>
 
@@ -958,7 +958,7 @@ export const ParticipantDashboardView: React.FC<
                 deseos&rdquo;
               </strong>{' '}
               y la lista de la persona que te corresponde en el sorteo. Las
-              demás listas se mantienen privadas por políticas RLS.
+              demás listas se mantienen privadas.
             </p>
           </div>
 
@@ -998,7 +998,7 @@ export const ParticipantDashboardView: React.FC<
                   ) : (
                     <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-300 text-xs font-bold self-start sm:self-auto flex items-center gap-1">
                       <Lock className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      Privada (RLS)
+                      Privada
                     </span>
                   )}
                 </div>
@@ -1044,11 +1044,10 @@ export const ParticipantDashboardView: React.FC<
             </div>
             <div>
               <h2 className="text-xl font-bold text-white">
-                Seguridad de Mi Perfil y Cambio de PIN
+                Mi Perfil y Cambio de PIN
               </h2>
               <p className="text-xs text-slate-400">
-                Tu PIN de 6 dígitos se almacena cifrado mediante hash
-                criptográfico con salt.
+                Actualiza tu PIN personal de 6 dígitos cuando lo necesites.
               </p>
             </div>
           </div>

@@ -60,6 +60,11 @@ import {
 import { GiftCard, GiftFormModal } from '../components/gifts/GiftCardAndModal';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import {
+  EVENT_THEME_OPTIONS,
+  EventVisualTheme,
+  getExplicitEventTheme,
+} from '../components/common/FestiveDecorations';
+import {
   ProposedPair,
   validateDrawAssignments,
 } from '../utils/drawAlgorithm';
@@ -175,6 +180,9 @@ export const AdminDashboardView: React.FC = () => {
   const [evAdminViewAssignments, setEvAdminViewAssignments] = useState(
     activeEvent?.allow_admin_view_assignments ?? false
   );
+  const [evTheme, setEvTheme] = useState<EventVisualTheme | 'auto'>(
+    () => getExplicitEventTheme(activeEvent) ?? 'auto'
+  );
 
   // Formulario de Nueva Exclusión del Sorteo
   const [exGiverId, setExGiverId] = useState('');
@@ -271,6 +279,7 @@ export const AdminDashboardView: React.FC = () => {
       setEvDrawMode(activeEvent.draw_mode);
       setEvPublicDefault(activeEvent.visibility_public_lists_default);
       setEvAdminViewAssignments(activeEvent.allow_admin_view_assignments);
+      setEvTheme(getExplicitEventTheme(activeEvent) ?? 'auto');
     }
   }, [activeEvent]);
 
@@ -307,6 +316,7 @@ export const AdminDashboardView: React.FC = () => {
         max_gifts_per_member: Number(evMaxGifts) || 8,
         status: evStatus,
         draw_mode: evDrawMode,
+        cover_image_url: evTheme === 'auto' ? null : `theme:${evTheme}`,
         visibility_public_lists_default: evPublicDefault,
         allow_admin_view_assignments: evAdminViewAssignments,
       });
@@ -792,6 +802,25 @@ export const AdminDashboardView: React.FC = () => {
                 onChange={(e) => setEvMaxGifts(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
               />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-bold uppercase text-white mb-1">
+                Animación y temática ambiental del evento
+              </label>
+              <select
+                value={evTheme}
+                onChange={(e) =>
+                  setEvTheme(e.target.value as EventVisualTheme | 'auto')
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"
+              >
+                {EVENT_THEME_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 

@@ -22,7 +22,33 @@ export type EventVisualTheme =
   | 'autumn'
   | 'elegance';
 
+export const EVENT_THEME_OPTIONS: Array<{
+  value: EventVisualTheme | 'auto';
+  label: string;
+}> = [
+  { value: 'auto', label: 'Automático (según el nombre del evento)' },
+  { value: 'christmas', label: '❄️ Navidad (Copos de nieve y luces cálidas)' },
+  { value: 'birthday', label: '🎉 Cumpleaños / Fiesta (Confeti festivo)' },
+  { value: 'love', label: '♥ Amor / Amistad (Corazones y destellos)' },
+  { value: 'autumn', label: '🍂 Otoño / Halloween (Hojas y brillos)' },
+  { value: 'elegance', label: '✨ Elegante / General (Destellos dorados)' },
+];
+
+export function getExplicitEventTheme(
+  event?: FamilyEvent | null
+): EventVisualTheme | null {
+  const raw = event?.cover_image_url?.trim();
+  if (!raw || !raw.startsWith('theme:')) return null;
+  const val = raw.slice('theme:'.length) as EventVisualTheme;
+  if (['christmas', 'birthday', 'love', 'autumn', 'elegance'].includes(val)) {
+    return val;
+  }
+  return null;
+}
+
 export function detectEventVisualTheme(event?: FamilyEvent | null): EventVisualTheme {
+  const explicit = getExplicitEventTheme(event);
+  if (explicit) return explicit;
   if (!event) return 'christmas';
   const text = `${event.name} ${event.description} ${event.slug}`
     .toLowerCase()

@@ -13,7 +13,6 @@ import {
   ArrowLeft,
   Calendar,
   CheckCircle2,
-  Cloud,
   Gift,
   KeyRound,
   Lock,
@@ -34,12 +33,12 @@ import { formatCostaRicaDate, formatCRC } from '../utils/formatters';
 import { SmartphonePinPad } from '../components/auth/SmartphonePinPad';
 import { EventCountdownBanner } from '../components/common/EventCountdownBanner';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
+import {
+  EVENT_THEME_OPTIONS,
+  EventVisualTheme,
+} from '../components/common/FestiveDecorations';
 import { useAuthPin } from '../contexts/AuthPinContext';
 import { useToast } from '../contexts/ToastContext';
-import {
-  configureRuntimeSupabase,
-  getCloudConnectionConfig,
-} from '../lib/supabase';
 
 const STATUS_BADGE: Record<
   EventStatus,
@@ -116,12 +115,7 @@ export const WelcomeAccessPage: React.FC = () => {
   const [newEventMode, setNewEventMode] = useState<DrawMode>('automatic');
   const [newEventAdminName, setNewEventAdminName] = useState('');
   const [copyFromEventId, setCopyFromEventId] = useState<string>('');
-
-  // Modal de diagnóstico y conexión a Supabase Cloud
-  const [showCloudModal, setShowCloudModal] = useState(false);
-  const [cloudCfg, setCloudCfg] = useState(() => getCloudConnectionConfig());
-  const [supaUrlInput, setSupaUrlInput] = useState(cloudCfg.supabaseUrl);
-  const [supaKeyInput, setSupaKeyInput] = useState(cloudCfg.supabaseAnonKey);
+  const [newEventTheme, setNewEventTheme] = useState<EventVisualTheme | 'auto'>('auto');
 
   // Confirmación para eliminar un evento desde la portada
   const [eventToDelete, setEventToDelete] = useState<FamilyEvent | null>(null);
@@ -186,6 +180,7 @@ export const WelcomeAccessPage: React.FC = () => {
         max_gifts_per_member: Number(newEventMaxGifts) || 8,
         status: 'active',
         draw_mode: newEventMode,
+        cover_image_url: newEventTheme === 'auto' ? null : `theme:${newEventTheme}`,
         visibility_public_lists_default: false,
         allow_admin_view_assignments: false,
         initialAdminName: newEventAdminName || 'Administrador Familiar',
@@ -200,6 +195,7 @@ export const WelcomeAccessPage: React.FC = () => {
       setShowCreateEventModal(false);
       setNewEventName('');
       setNewEventDesc('');
+      setNewEventTheme('auto');
       await loadEvents();
       await handleSelectEvent(event);
     } catch (err) {
@@ -236,29 +232,18 @@ export const WelcomeAccessPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
               <button
                 type="button"
-                onClick={() => setShowCloudModal(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] sm:text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
-              >
-                <Cloud className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-                <span>
-                  {cloudCfg.isConfigured ? 'Nube Conectada' : 'Base de Datos'}
-                </span>
-              </button>
-
-              <button
-                type="button"
                 onClick={() => setShowCreateEventModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-[11px] sm:text-xs font-extrabold shadow-lg shadow-[#D4AF37]/20 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#070D0B] text-xs font-extrabold shadow-lg shadow-[#D4AF37]/20 transition-colors cursor-pointer"
               >
-                <PlusCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <PlusCircle className="w-4 h-4 shrink-0" />
                 <span>Nuevo Evento</span>
               </button>
             </div>
           </div>
 
           <p className="mt-2.5 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Selecciona el evento familiar, toca tu nombre y desbloquea tu panel
-            personal con tu <strong className="text-[#F3D98B]">PIN de 6 dígitos</strong>.
+            Elige tu evento, toca tu nombre e ingresa con tu{' '}
+            <strong className="text-[#F3D98B]">PIN de 6 dígitos</strong>.
           </p>
         </div>
       </header>
@@ -413,15 +398,14 @@ export const WelcomeAccessPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
                 <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#D4AF37]">
-                  Paso 1 de 2 · Sistema Multievento
+                  Intercambios y Celebraciones
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                  Eventos Familiares Disponibles
+                  Eventos Disponibles
                 </h2>
               </div>
               <p className="text-xs text-slate-400">
-                Cada evento conserva sus propios participantes, listas de deseos y
-                sorteos independientes.
+                Selecciona un evento para ver los participantes e ingresar.
               </p>
             </div>
 
@@ -519,16 +503,13 @@ export const WelcomeAccessPage: React.FC = () => {
         )}
       </main>
 
-      {/* Pie de página Glassmorphism */}
-      <footer className="border-t border-white/10 bg-[#070D0B]/70 backdrop-blur-md py-5 px-4 text-center text-xs text-slate-400 relative z-20">
+      {/* Pie de página simple */}
+      <footer className="border-t border-white/10 bg-[#070D0B]/70 backdrop-blur-md py-4 px-4 text-center text-xs text-slate-400 relative z-20">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-semibold text-slate-200">
             🎄 Navidad Familiar · Intercambios, Listas de Deseos y Sorteos
           </span>
-          <span>
-            Seguridad: Cifrado de PIN 6 dígitos · Políticas RLS · Zona horaria
-            America/Costa_Rica (CRC ₡)
-          </span>
+          <span>Costa Rica · Colones (₡)</span>
         </div>
       </footer>
 
@@ -713,6 +694,25 @@ export const WelcomeAccessPage: React.FC = () => {
 
               <div>
                 <label className="block text-xs font-bold uppercase text-slate-300 mb-1">
+                  Animación y temática ambiental
+                </label>
+                <select
+                  value={newEventTheme}
+                  onChange={(e) =>
+                    setNewEventTheme(e.target.value as EventVisualTheme | 'auto')
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white"
+                >
+                  {EVENT_THEME_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-300 mb-1">
                   Descripción y reglas familiares
                 </label>
                 <textarea
@@ -744,102 +744,6 @@ export const WelcomeAccessPage: React.FC = () => {
         </div>
       )}
 
-      {/* Modal Glassmorphism de Conexión Supabase Cloud */}
-      {showCloudModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
-        >
-          <div className="w-full max-w-lg rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden">
-            <div className="bg-white/5 px-6 py-4 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Cloud className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-lg font-bold text-white">
-                  Conexión a Supabase Cloud y Persistencia
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowCloudModal(false)}
-                className="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 cursor-pointer"
-              >
-                Cerrar
-              </button>
-            </div>
-
-            <div className="p-6 space-y-4 text-xs text-slate-300">
-              <div className="p-3.5 rounded-2xl bg-white/5 border border-[#D4AF37]/35 space-y-1">
-                <p className="font-bold text-[#F3D98B]">
-                  Estado actual:{' '}
-                  {cloudCfg.isConfigured
-                    ? 'Conectado a Supabase PostgreSQL Cloud'
-                    : 'Motor Relacional Persistente Activo'}
-                </p>
-                <p className="leading-relaxed">
-                  Las migraciones SQL versionadas se encuentran en{' '}
-                  <code className="text-[#F3D98B]">supabase/SETUP_COMPLETO_SUPABASE.sql</code>.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <div>
-                  <label className="block font-bold text-slate-200 mb-1">
-                    VITE_SUPABASE_URL
-                  </label>
-                  <input
-                    type="url"
-                    value={supaUrlInput}
-                    onChange={(e) => setSupaUrlInput(e.target.value)}
-                    placeholder="https://xxxx.supabase.co"
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-slate-200 mb-1">
-                    VITE_SUPABASE_ANON_KEY (Public Anon Key)
-                  </label>
-                  <input
-                    type="password"
-                    value={supaKeyInput}
-                    onChange={(e) => setSupaKeyInput(e.target.value)}
-                    placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowCloudModal(false)}
-                  className="px-4 py-2 rounded-xl border border-white/15 bg-white/5 font-bold text-slate-200 cursor-pointer"
-                >
-                  Cerrar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    configureRuntimeSupabase(supaUrlInput, supaKeyInput);
-                    const updated = getCloudConnectionConfig();
-                    setCloudCfg(updated);
-                    setShowCloudModal(false);
-                    notify({
-                      type: 'info',
-                      title: updated.isConfigured
-                        ? 'Credenciales Supabase aplicadas en sesión'
-                        : 'Usando motor relacional local integrado',
-                    });
-                  }}
-                  className="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#070D0B] font-extrabold cursor-pointer"
-                >
-                  Guardar conexión
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Gift,
   HeartHandshake,
+  HelpCircle,
   Home,
   KeyRound,
   LogOut,
@@ -22,6 +23,11 @@ import {
 } from '../pages/ParticipantDashboardView';
 import { AdminDashboardView } from '../pages/AdminDashboardView';
 import { EventCountdownBanner } from '../components/common/EventCountdownBanner';
+import {
+  hasSeenOnboardingTutorial,
+  markOnboardingTutorialSeen,
+  OnboardingTutorialModal,
+} from '../components/common/OnboardingTutorialModal';
 import { getCurrentRouteKey, navigateToRoute } from '../utils/urlRouting';
 
 const TAB_UI_STATE_KEY = 'navidad_familiar_ui_tab_v1';
@@ -36,6 +42,10 @@ const VALID_TABS: ParticipantTab[] = [
 
 export const AuthenticatedShell: React.FC = () => {
   const { session, activeEvent, logout } = useAuthPin();
+  const [showTutorial, setShowTutorial] = useState<boolean>(() => {
+    if (!session?.memberId) return false;
+    return !hasSeenOnboardingTutorial(session.memberId);
+  });
 
   const [activeTab, setActiveTabState] = useState<ParticipantTab>(() => {
     // 1. Prioridad: la pantalla indicada en la URL (ej. /listadeseos)
@@ -211,12 +221,22 @@ export const AuthenticatedShell: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => setShowTutorial(true)}
+              className="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-[#F3D98B] transition-colors cursor-pointer"
+              title="Ver guía rápida de botones"
+              aria-label="Ver guía rápida"
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
               onClick={logout}
               className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-[#9E1B1E]/90 hover:bg-[#B91C1C] border border-red-400/25 text-white text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
-              title="Bloquear y cerrar sesión"
+              title="Cerrar sesión y volver a los eventos"
             >
               <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="hidden sm:inline">Bloquear PIN</span>
+              <span className="hidden sm:inline">Cerrar sesión</span>
             </button>
           </div>
         </div>
@@ -278,11 +298,10 @@ export const AuthenticatedShell: React.FC = () => {
           <div className="rounded-3xl glass-panel-gold p-4 text-xs space-y-1.5">
             <div className="flex items-center gap-1.5 text-[#F3D98B] font-bold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Sesión Protegida</span>
+              <span>Acceso Privado</span>
             </div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              Puedes recargar la página sin perder tu vista actual. Al tocar
-              &ldquo;Bloquear PIN&rdquo; se cierra tu sesión de inmediato.
+              Usa &ldquo;Cerrar sesión&rdquo; arriba cuando termines para regresar a la lista de eventos.
             </p>
           </div>
         </aside>
@@ -353,6 +372,15 @@ export const AuthenticatedShell: React.FC = () => {
           )}
         </div>
       </nav>
+      <OnboardingTutorialModal
+        isOpen={showTutorial}
+        displayName={session.displayName}
+        role={session.role}
+        onClose={() => {
+          markOnboardingTutorialSeen(session.memberId);
+          setShowTutorial(false);
+        }}
+      />
     </div>
   );
 };

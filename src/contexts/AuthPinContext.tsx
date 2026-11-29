@@ -170,9 +170,15 @@ export const AuthPinProvider: React.FC<{ children: React.ReactNode }> = ({ child
       relationalStore.logoutSession(session.sessionToken);
     }
     setSession(null);
+    setActiveEventState(null);
     resetRouteToBase();
     try {
       window.sessionStorage.removeItem(TAB_SESSION_KEY);
+      window.sessionStorage.removeItem(TAB_ACTIVE_EVENT_KEY);
+      window.sessionStorage.removeItem('navidad_familiar_ui_tab_v1');
+      window.sessionStorage.removeItem('navidad_familiar_ui_admin_mode_v1');
+      window.sessionStorage.removeItem('navidad_familiar_welcome_event_id_v1');
+      window.sessionStorage.removeItem('navidad_familiar_welcome_member_id_v1');
     } catch {
       // Ignorar
     }

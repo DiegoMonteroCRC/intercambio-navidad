@@ -445,8 +445,20 @@ class RelationalStore {
       }
 
       if (data) {
+        let createdEvent = data.event as FamilyEvent;
+        if (payload.cover_image_url) {
+          const { data: updatedEv } = await supabase
+            .from('events')
+            .update({ cover_image_url: payload.cover_image_url })
+            .eq('id', createdEvent.id)
+            .select('*')
+            .single();
+          if (updatedEv) {
+            createdEvent = updatedEv as FamilyEvent;
+          }
+        }
         return {
-          event: data.event as FamilyEvent,
+          event: createdEvent,
           createdAdminMember: data.createdAdminMember as EventMember,
         };
       }
