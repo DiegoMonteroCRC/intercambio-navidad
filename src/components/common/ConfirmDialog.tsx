@@ -48,9 +48,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
     >
-      <div className="w-full max-w-md rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden">
+      <div className="w-full max-w-md rounded-2xl sm:rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-auto max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-start justify-between gap-4">
             <div className={`p-3 rounded-2xl border ${badgeStyle}`}>

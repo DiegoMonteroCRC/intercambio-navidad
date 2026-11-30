@@ -285,12 +285,12 @@ export const AdminDashboardView: React.FC = () => {
 
   if (!session || !activeEvent || session.role !== 'admin') {
     return (
-      <div className="p-10 rounded-3xl bg-white border border-[#9E1B1E]/30 text-center space-y-2">
-        <Lock className="w-8 h-8 text-[#9E1B1E] mx-auto" />
-        <h2 className="text-xl font-bold text-[#0F2D1E]">
+      <div className="p-10 rounded-3xl glass-panel border-[#9E1B1E]/40 text-center space-y-2">
+        <Lock className="w-8 h-8 text-red-400 mx-auto" />
+        <h2 className="text-xl font-bold text-white">
           Acceso Administrativo Restringido
         </h2>
-        <p className="text-xs text-gray-600">
+        <p className="text-xs text-slate-300">
           Esta sección está protegida por políticas de rol para administradores
           del evento.
         </p>
@@ -847,7 +847,7 @@ export const AdminDashboardView: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowConfirmDeleteEvent(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#9E1B1E] text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#9E1B1E]/25 hover:bg-[#9E1B1E]/40 border border-red-400/30 text-red-200 text-xs font-bold transition-colors cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
               <span>Eliminar este evento</span>
@@ -996,10 +996,10 @@ export const AdminDashboardView: React.FC = () => {
                               });
                             }
                           }}
-                          className={`px-2.5 py-1 rounded-full font-bold cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-full font-bold cursor-pointer border ${
                             m.is_active
-                              ? 'bg-emerald-100 text-emerald-900'
-                              : 'bg-gray-200 text-slate-300'
+                              ? 'bg-emerald-500/20 border-emerald-400/35 text-emerald-300'
+                              : 'bg-white/10 border-white/15 text-slate-300'
                           }`}
                         >
                           {m.is_active ? 'Activo' : 'Inactivo'}
@@ -1084,7 +1084,7 @@ export const AdminDashboardView: React.FC = () => {
                                   });
                                 }
                               }}
-                              className="p-1.5 rounded-xl bg-[#FEE2E2] text-[#9E1B1E] hover:bg-[#FECACA] cursor-pointer"
+                              className="p-1.5 rounded-xl bg-[#9E1B1E]/25 text-red-300 hover:bg-[#9E1B1E]/45 border border-red-400/25 cursor-pointer"
                               title="Enviar a la papelera"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1118,15 +1118,21 @@ export const AdminDashboardView: React.FC = () => {
             {activeNonDeletedMembers.map((m) => (
               <div
                 key={m.id}
-                className="p-4 rounded-2xl border border-[#D4AF37]/40 bg-[#FBF8F3] flex items-center justify-between gap-3"
+                className={`p-4 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
+                  m.role === 'admin'
+                    ? 'glass-panel-gold border-[#D4AF37]/45'
+                    : 'bg-white/5 border-white/15 hover:bg-white/10'
+                }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">{m.avatar_emoji}</span>
-                  <div>
-                    <p className="font-bold text-sm text-white">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xl shrink-0">
+                    {m.avatar_emoji}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-bold text-sm text-white truncate">
                       {m.display_name}
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-300 mt-0.5">
                       {m.role === 'admin'
                         ? '🛡️ Administrador actual'
                         : 'Participante'}
@@ -1164,10 +1170,10 @@ export const AdminDashboardView: React.FC = () => {
                       });
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-colors ${
                     m.role === 'admin'
-                      ? 'bg-[#9E1B1E]/15 text-[#9E1B1E] hover:bg-[#9E1B1E]/25'
-                      : 'bg-[#D4AF37] text-[#070D0B] hover:bg-[#173D2B]'
+                      ? 'bg-[#9E1B1E]/30 border border-red-400/35 text-red-200 hover:bg-[#9E1B1E]/50'
+                      : 'bg-[#D4AF37] text-[#070D0B] hover:bg-[#E5C158]'
                   }`}
                 >
                   {m.role === 'admin' ? 'Quitar Admin' : 'Hacer Admin'}
@@ -1426,10 +1432,10 @@ export const AdminDashboardView: React.FC = () => {
       {activeSection === 'draw-execute' && (
         <div className="space-y-5">
           {metrics?.activeDrawSession ? (
-            <div className="rounded-3xl bg-white border-2 border-[#D4AF37] p-6 space-y-4">
+            <div className="rounded-3xl glass-panel-gold p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold">
                     ✅ Sorteo Activo #{metrics.activeDrawSession.version_number}
                   </span>
                   <h3 className="text-2xl font-bold text-white mt-2">
@@ -1547,7 +1553,7 @@ export const AdminDashboardView: React.FC = () => {
 
                 {!manualValidation.isValid &&
                   Object.keys(manualAssignmentsMap).length > 0 && (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 space-y-1">
+                    <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 space-y-1">
                       <p className="font-bold">
                         Validaciones pendientes para completar el sorteo manual:
                       </p>
@@ -1608,11 +1614,11 @@ export const AdminDashboardView: React.FC = () => {
                     </div>
 
                     {item.hasRevealedCard ? (
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[11px]">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-bold text-[11px]">
                         ✅ Ya vio su tarjeta
                       </span>
                     ) : (
-                      <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">
+                      <span className="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 font-bold text-[11px]">
                         ⏳ Sin abrir aún
                       </span>
                     )}
@@ -1633,27 +1639,27 @@ export const AdminDashboardView: React.FC = () => {
                 drawHistory.sessions.map((ds) => (
                   <div
                     key={ds.id}
-                    className="p-4 rounded-2xl border border-white/10 bg-[#FBF8F3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    className="p-4 rounded-2xl border border-white/10 bg-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-200"
                   >
                     <div>
-                      <span className="font-extrabold text-white">
+                      <span className="font-extrabold text-[#F3D98B]">
                         Sorteo #{ds.version_number} ({ds.mode.toUpperCase()})
                       </span>{' '}
-                      · Ejecutado por <strong>{ds.executed_by_name}</strong> el{' '}
+                      · Ejecutado por <strong className="text-white">{ds.executed_by_name}</strong> el{' '}
                       {formatCostaRicaDateTime(ds.executed_at)} (
                       {ds.participant_count} participantes)
                       {ds.status === 'invalidated' && (
-                        <p className="text-[#9E1B1E] mt-1">
+                        <p className="text-red-300 mt-1">
                           Reiniciado por {ds.invalidated_by_name} · Motivo: &ldquo;
                           {ds.invalidation_reason}&rdquo;
                         </p>
                       )}
                     </div>
                     <span
-                      className={`px-3 py-1 rounded-full font-bold self-start sm:self-auto ${
+                      className={`px-3 py-1 rounded-full font-bold self-start sm:self-auto border ${
                         ds.status === 'active'
-                          ? 'bg-emerald-100 text-emerald-900'
-                          : 'bg-gray-200 text-slate-200'
+                          ? 'bg-emerald-500/20 border-emerald-400/35 text-emerald-300'
+                          : 'bg-white/10 border-white/15 text-slate-300'
                       }`}
                     >
                       {ds.status === 'active' ? 'Vigente' : 'Invalidado'}
@@ -1946,7 +1952,7 @@ export const AdminDashboardView: React.FC = () => {
         onCancel={() => setShowConfirmAutoDrawModal(false)}
         onConfirm={() => void handleExecuteAutomaticDraw()}
       >
-        <div className="p-3.5 rounded-2xl bg-[#F3EDE2] border border-[#D4AF37]/50 text-xs space-y-1">
+        <div className="p-3.5 rounded-2xl bg-white/5 border border-[#D4AF37]/40 text-xs space-y-1">
           <p className="font-bold text-white">
             Participantes incluidos ({drawIncludedMembers.length}):
           </p>

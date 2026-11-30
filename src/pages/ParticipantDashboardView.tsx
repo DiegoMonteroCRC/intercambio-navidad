@@ -144,6 +144,15 @@ export const ParticipantDashboardView: React.FC<
         if (changes.length > 0) {
           setRecipientChangeAlerts(changes);
           setIsRecipientPopupOpen(true);
+          // Registrar inmediatamente como notificado para que sea un aviso de una sola vez
+          // y no vuelva a salir en próximos inicios de sesión si no hay cambios nuevos.
+          acknowledgeRecipientWishlistChanges({
+            eventId: activeEvent.id,
+            giverMemberId: session.memberId,
+            receiverMemberId: recipientData.recipientMember.id,
+            activeGifts: recipientData.recipientGifts,
+            deletedGifts: recipientData.recipientDeletedGifts ?? [],
+          });
         }
       }
     } catch (err) {

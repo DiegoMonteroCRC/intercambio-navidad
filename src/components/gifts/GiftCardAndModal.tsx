@@ -349,28 +349,28 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
     >
-      <div className="w-full max-w-xl rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-8">
-        <div className="bg-white/5 px-6 py-4 border-b border-white/10 flex items-center justify-between">
-          <div>
-            <h3 className="text-xl font-bold text-white">
+      <div className="w-full max-w-xl rounded-2xl sm:rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-auto max-h-[calc(100dvh-1.25rem)] flex flex-col">
+        <div className="bg-white/5 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+          <div className="min-w-0">
+            <h3 className="text-lg sm:text-xl font-bold text-white truncate">
               {initialGift ? 'Editar opción de regalo' : 'Agregar nuevo deseo a mi lista'}
             </h3>
-            <p className="text-xs text-[#F3D98B]">
-              Presupuesto recomendado del evento: {formatCRC(recommendedBudgetCrc)}
+            <p className="text-[11px] sm:text-xs text-[#F3D98B] truncate">
+              Presupuesto recomendado: {formatCRC(recommendedBudgetCrc)}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+            className="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             Cerrar
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           {formError && (
             <div className="p-3.5 rounded-xl bg-[#9E1B1E]/25 border border-red-400/40 text-xs font-semibold text-red-200">
               {formError}

@@ -131,11 +131,11 @@ export const OnboardingTutorialModal: React.FC<
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboarding-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
     >
-      <div className="w-full max-w-md rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden">
+      <div className="w-full max-w-md rounded-2xl sm:rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-auto max-h-[calc(100dvh-1.5rem)] flex flex-col">
         {/* Header */}
-        <div className="px-5 sm:px-6 py-4 bg-white/5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-white/5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#F3D98B]">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>
@@ -154,7 +154,7 @@ export const OnboardingTutorialModal: React.FC<
         </div>
 
         {/* Contenido del paso */}
-        <div className="p-5 sm:p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
               <Icon className="w-6 h-6 text-[#F3D98B]" />

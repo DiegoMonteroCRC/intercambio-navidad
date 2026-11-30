@@ -47,6 +47,14 @@ export const AuthenticatedShell: React.FC = () => {
     return !hasSeenOnboardingTutorial(session.memberId);
   });
 
+  // Marcar el tutorial como visto en cuanto aparece la primera vez,
+  // para que nunca vuelva a salir automáticamente en futuros inicios de sesión.
+  useEffect(() => {
+    if (showTutorial && session?.memberId) {
+      markOnboardingTutorialSeen(session.memberId);
+    }
+  }, [showTutorial, session?.memberId]);
+
   const [activeTab, setActiveTabState] = useState<ParticipantTab>(() => {
     // 1. Prioridad: la pantalla indicada en la URL (ej. /listadeseos)
     const routeKey = getCurrentRouteKey();

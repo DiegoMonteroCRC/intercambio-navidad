@@ -259,11 +259,11 @@ export const RecipientUpdatesPopupModal: React.FC<
       role="dialog"
       aria-modal="true"
       aria-labelledby="recipient-popup-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
     >
-      <div className="w-full max-w-lg rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden">
+      <div className="w-full max-w-lg rounded-2xl sm:rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-auto max-h-[calc(100dvh-1.25rem)] flex flex-col">
         {/* Encabezado festivo confidencial */}
-        <div className="bg-gradient-to-r from-emerald-950/80 via-[#0D1E18]/90 to-[#2B0E11]/80 px-5 sm:px-6 py-4 border-b border-white/10 flex items-start justify-between gap-3">
+        <div className="bg-gradient-to-r from-emerald-950/80 via-[#0D1E18]/90 to-[#2B0E11]/80 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/10 flex items-start justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-[#9E1B1E]/80 border border-[#D4AF37]/60 flex items-center justify-center shrink-0 shadow-lg">
               <BellRing className="w-5 h-5 text-[#F3D98B] animate-bounce" />
@@ -293,7 +293,7 @@ export const RecipientUpdatesPopupModal: React.FC<
         </div>
 
         {/* Cuerpo del Pop-up */}
-        <div className="p-5 sm:p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
             <span className="text-3xl shrink-0">
               {recipientMember.avatar_emoji}

@@ -552,26 +552,26 @@ export const WelcomeAccessPage: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
         >
-          <div className="w-full max-w-lg rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-8">
-            <div className="bg-white/5 px-6 py-4 border-b border-white/10 flex items-center justify-between">
-              <div>
-                <h3 className="text-xl font-bold text-white">Crear Nuevo Evento Familiar</h3>
-                <p className="text-xs text-[#F3D98B]">
-                  Independiente de los eventos de años anteriores
+          <div className="w-full max-w-lg rounded-2xl sm:rounded-3xl glass-modal text-[#F4F6F5] overflow-hidden my-auto max-h-[calc(100dvh-1.25rem)] flex flex-col">
+            <div className="bg-white/5 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <div className="min-w-0">
+                <h3 className="text-lg sm:text-xl font-bold text-white truncate">Crear Nuevo Evento</h3>
+                <p className="text-[11px] sm:text-xs text-[#F3D98B] truncate">
+                  Independiente de los eventos anteriores
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreateEventModal(false)}
-                className="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 cursor-pointer"
+                className="text-xs font-semibold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 cursor-pointer shrink-0"
               >
                 Cerrar
               </button>
             </div>
 
-            <form onSubmit={handleCreateNewEvent} className="p-6 space-y-4">
+            <form onSubmit={handleCreateNewEvent} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               <div>
                 <label className="block text-xs font-bold uppercase text-slate-300 mb-1">
                   Nombre del evento *
